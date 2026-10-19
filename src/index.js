@@ -1,5 +1,5 @@
 // Cloudflare Worker entry point for website & Mümin Pusulası API
-// Live Remote Config & Assets handler with strict security & Edge Cache persistence
+// Live Remote Config & Assets handler with strict security & Edge Cache persistence + D1 Database Storage
 
 import { handleRegister, handleAdminMembers } from './members.js';
 
@@ -125,12 +125,54 @@ export default {
       const cache = typeof caches !== 'undefined' ? caches.default : null;
       const canonicalCacheKey = new Request('https://muminpusulasi.keskindev.com/api/config', { method: 'GET' });
 
+      // D1 SQL Veritabanından kalıcı okuma
+      async function loadFromD1() {
+        if (!env || !env.DB) return null;
+        try {
+          await env.DB.prepare(
+            'CREATE TABLE IF NOT EXISTS app_config (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL)'
+          ).run();
+          const row = await env.DB.prepare('SELECT value FROM app_config WHERE key = ?1')
+            .bind('settings')
+            .first();
+          if (row && row.value) {
+            return JSON.parse(row.value);
+          }
+        } catch (err) {
+          console.error('D1 config okuma hatası:', err);
+        }
+        return null;
+      }
+
+      // D1 SQL Veritabanına kalıcı yazma
+      async function saveToD1(cfg) {
+        if (!env || !env.DB) return false;
+        try {
+          await env.DB.prepare(
+            'CREATE TABLE IF NOT EXISTS app_config (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL)'
+          ).run();
+          const now = Math.floor(Date.now() / 1000);
+          await env.DB.prepare(
+            'INSERT OR REPLACE INTO app_config (key, value, updated_at) VALUES (?1, ?2, ?3)'
+          ).bind('settings', JSON.stringify(cfg), now).run();
+          return true;
+        } catch (err) {
+          console.error('D1 config yazma hatası:', err);
+          return false;
+        }
+      }
+
       try {
         // 1. GET Request: Android App & Admin Panel read live configuration
         if (request.method === 'GET') {
           let config = { ...DEFAULT_CONFIG, ...(memoryConfig || {}) };
 
-          if (env && env.CONFIG) {
+          // A. Cloudflare D1 SQL Veritabanı Kontrolü (Kalıcı - Asla Silinmez)
+          const d1Config = await loadFromD1();
+          if (d1Config) {
+            config = { ...config, ...d1Config };
+            memoryConfig = config;
+          } else if (env && env.CONFIG) {
             try {
               const saved = await env.CONFIG.get('app_settings');
               if (saved) {
@@ -165,7 +207,11 @@ export default {
           const body = await request.json();
           let current = { ...DEFAULT_CONFIG, ...(memoryConfig || {}) };
 
-          if (env && env.CONFIG) {
+          // Mevcut en son yapılandırmayı D1'den al
+          const existingD1 = await loadFromD1();
+          if (existingD1) {
+            current = { ...current, ...existingD1 };
+          } else if (env && env.CONFIG) {
             try {
               const saved = await env.CONFIG.get('app_settings');
               if (saved) {
@@ -196,12 +242,17 @@ export default {
 
           memoryConfig = newConfig;
 
+          // 1. D1 Veritabanına Kalıcı Kaydet (ASLA SİLİNMEZ)
+          await saveToD1(newConfig);
+
+          // 2. KV'ye yaz (varsa)
           if (env && env.CONFIG) {
             try {
               await env.CONFIG.put('app_settings', JSON.stringify(newConfig));
             } catch (_) {}
           }
 
+          // 3. Edge Cache'e yaz (Isolate'ler arası hızlı okuma)
           if (cache) {
             try {
               const cacheRes = new Response(JSON.stringify(newConfig), {
