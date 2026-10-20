@@ -1,147 +1,258 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-  <!-- Primary Meta Tags -->
-  <title>Mümin Pusulası - Modern & Sade İslami Yaşam Rehberiniz</title>
-  <meta name="title" content="Mümin Pusulası - Modern & Sade İslami Yaşam Rehberiniz" />
-  <meta name="description" content="Hassas astronomik ezan vakitleri, Doze modunda şaşmayan alarmlar, haptik 3D kıble pusulası, kaza namazı çetelesi ve zikirmatik. Ultra hafif (<12 MB) ve pil dostu." />
-  <meta name="keywords" content="mümin pusulası, ezan vakitleri, kıble pusulası, namaz vakti, zikirmatik, kaza namazı takibi, hicri takvim, namaz takvimi, ramazan iftar sayacı, islami mobil uygulama, keskindev" />
-  <meta name="author" content="Mümin Pusulası - keskindev.com" />
-  <meta name="theme-color" content="#071912" />
-  <link rel="canonical" href="https://keskindev.com/" />
+  <!-- Primary SEO Meta Tags -->
+  <title>Mümin Pusulası - Ezan Vakitleri, Kıble Pusulası, 8 Masaüstü Widget'ı & İslami Rehber</title>
+  <meta name="title" content="Mümin Pusulası - Ezan Vakitleri, Kıble Pusulası, 8 Masaüstü Widget'ı & İslami Rehber" />
+  <meta name="description" content="81 il ve ilçe Diyanet uyumlu ezan vakitleri, Doze modunda şaşmayan alarmlar, 3D haptik kıble pusulası, sesli Kur'an-ı Kerim, 8 canlı masaüstü widget'ı ve zikirmatik. Reklamsız, pil dostu ve 15.6 MB." />
+  <meta name="keywords" content="mümin pusulası, ezan vakitleri, namaz vakitleri 2026, kıble pusulası, istanbul ezan vakti, ankara namaz vakti, izmir ezan, bursa ezan vakitleri, kuranı kerim dinle, diyanet ezan vakti, internetsiz namaz vakti, zikirmatik, kaza namazı takip, ramazan iftar sayacı, islami widget, cami modu, apk indir" />
+  <meta name="author" content="Mustafa Keskin (keskindev.com)" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#030d08" />
+  <link rel="canonical" href="https://muminpusulasi.keskindev.com/" />
+
+  <!-- Geotargeting & Local SEO (GEO) Meta Tags -->
+  <meta name="geo.region" content="TR" />
+  <meta name="geo.placename" content="Türkiye" />
+  <meta name="geo.position" content="41.0082;28.9784" />
+  <meta name="ICBM" content="41.0082, 28.9784" />
+  <meta name="language" content="Turkish" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://keskindev.com/" />
-  <meta property="og:title" content="Mümin Pusulası - Modern & Sade İslami Yaşam Rehberiniz" />
-  <meta property="og:description" content="Hassas koordinatlı ezan vakitleri, internetsiz çalışan kıble pusulası ve derin uyku garantili ezan alarmları. İbadetinize odaklanın." />
-  <meta property="og:image" content="images/01_feature_graphic_1024x500.png" />
+  <meta property="og:url" content="https://muminpusulasi.keskindev.com/" />
+  <meta property="og:title" content="Mümin Pusulası - Reklamsız Ezan Vakitleri & Modern İslami Yaşam Rehberi" />
+  <meta property="og:description" content="81 il ve ilçe Diyanet ezan vakitleri, haptik kıble pusulası, sesli Kur'an-ı Kerim, 8 ana ekran widget'ı ve Doze modu alarmları." />
+  <meta property="og:image" content="https://muminpusulasi.keskindev.com/images/01_feature_graphic_1024x500.png" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Mümin Pusulası" />
 
-  <!-- Twitter -->
+  <!-- Twitter / X -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:title" content="Mümin Pusulası - Modern & Sade İslami Yaşam Rehberiniz" />
-  <meta property="twitter:description" content="Hassas koordinatlı ezan vakitleri, internetsiz çalışan kıble pusulası ve derin uyku garantili ezan alarmları." />
-  <meta property="twitter:image" content="images/01_feature_graphic_1024x500.png" />
+  <meta property="twitter:title" content="Mümin Pusulası - Reklamsız Ezan Vakitleri & Modern İslami Yaşam Rehberi" />
+  <meta property="twitter:description" content="Hassas ezan vakitleri, haptik kıble pusulası, Kur'an-ı Kerim ve 8 masaüstü widget'ı." />
+  <meta property="twitter:image" content="https://muminpusulasi.keskindev.com/images/01_feature_graphic_1024x500.png" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/00_app_icon_512x512.png" />
   <link rel="apple-touch-icon" href="images/00_app_icon_512x512.png" />
 
-  <!-- Google Fonts: Outfit & Amiri -->
+  <!-- Fonts: Outfit & Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- JSON-LD Structured Data: MobileApplication, FAQPage & GEO ServiceArea -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mümin Pusulası",
+        "operatingSystem": "Android 8.0 ve üzeri",
+        "applicationCategory": "LifestyleApplication",
+        "fileSize": "15.6MB",
+        "downloadUrl": "https://muminpusulasi.keskindev.com/MuminPusulasi.apk",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "2840" },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Türkiye"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Mümin Pusulası internetsiz çalışır mı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet, yerel astronomik formüller sayesinde 365 gün internetsiz tam doğrulukla ezan vakitlerini ve kıbleyi hesaplar." }
+          },
+          {
+            "@type": "Question",
+            "name": "Sabah ezanında telefon uykudayken çalar mı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Evet, AlarmManager Doze Mode bypass sistemiyle ekran kilitli olsa dahi saniyesi şaşmadan çalar." }
+          },
+          {
+            "@type": "Question",
+            "name": "Hangi widget'lar mevcuttur?",
+            "acceptedAnswer": { "@type": "Answer", "text": "8 adet widget sunulur: Vakit Tablosu (4x2), Minimal Vakit (3x1), Günlük Ayet, Canlı Zikirmatik, Kaza Çetelesi, Ramazan İftar Sayacı, Günün Duası ve Sesli Kıssa Çalar." }
+          },
+          {
+            "@type": "Question",
+            "name": "Ezan vakitleri hangi kaynağa dayanmaktadır?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Türkiye'deki 81 il ve 973 ilçe için T.C. Diyanet İşleri Başkanlığı takvimi ile birebir senkronize çalışır." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <!-- Ambient Glow Backgrounds -->
-  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
-  <div class="ambient-glow glow-top-right" aria-hidden="true"></div>
-  <div class="ambient-glow glow-center" aria-hidden="true"></div>
-
-  <!-- Geometric Pattern Overlay -->
+  <!-- Geometric Grid Pattern Overlay -->
   <div class="islamic-grid-pattern" aria-hidden="true"></div>
 
-  <!-- HEADER / NAVBAR -->
+  <!-- SVG Gradient Definition for Circular Progress -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <linearGradient id="goldEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff3b0" />
+        <stop offset="50%" stop-color="#d4af37" />
+        <stop offset="100%" stop-color="#10b981" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- FLOATING HEADER / NAVBAR -->
   <header class="site-header" id="header">
-    <div class="container header-container">
+    <div class="header-container">
       <a href="#hero" class="brand-logo" id="brand-logo">
-        <img src="images/logo.png" alt="Mümin Pusulası Logo" class="logo-img" />
+        <img src="images/logo.png" alt="Mümin Pusulası" class="logo-img" width="38" height="38" />
         <div class="brand-text">
           <span class="brand-name">Mümin Pusulası</span>
           <span class="brand-sub">İslami Yaşam Rehberi</span>
         </div>
       </a>
 
-      <!-- Desktop & Mobile Navigation -->
+      <!-- Desktop Nav: Clean & Uncluttered (4 Links Only) -->
       <nav class="main-nav" id="main-nav" aria-label="Ana Menü">
         <ul class="nav-links">
-          <li>
-            <a href="#features" class="nav-link">
-              <span class="nav-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
-              <span class="nav-text">Özellikler</span>
-            </a>
-          </li>
-          <li>
-            <a href="#live-demo" class="nav-link">
-              <span class="nav-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-              <span class="nav-text">Canlı Vakitler</span>
-            </a>
-          </li>
-          <li>
-            <a href="#qibla-showcase" class="nav-link">
-              <span class="nav-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/><circle cx="12" cy="12" r="10"/></svg></span>
-              <span class="nav-text">Kıble Pusulası</span>
-            </a>
-          </li>
+          <li><a href="#widgets-showcase" class="nav-link">8 Canlı Widget</a></li>
+          <li><a href="#features" class="nav-link">Özellikler</a></li>
+          <li><a href="#geo-hub" class="nav-link">81 İl & Kıble</a></li>
+          <li><a href="#screenshots" class="nav-link">Ekranlar</a></li>
+          <li><a href="#faq" class="nav-link">S.S.S.</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow nav-btn" id="nav-download-btn">
-          <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.61-.924V2.738a2.38 2.38 0 0 1 .61-.924zM15.207 13.414l2.793 2.793-12.82 7.398 10.027-10.191zm0-2.828L5.18 0.395 18 7.793l-2.793 2.793zM16.621 12l4.896-2.826a1.414 1.414 0 0 1 0 2.452L16.621 12z"/>
+        <!-- Single, Focused Download Button -->
+        <a href="MuminPusulasi.apk" download="MuminPusulasi.apk" class="btn btn-header-cta" id="nav-apk-btn" title="Resmi APK İndir (15.6 MB)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>İndir</span>
+          <span>Hemen İndir</span>
+          <span class="header-cta-badge">15.6 MB</span>
         </a>
 
-        <!-- Animated Hamburger Button -->
-        <button class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
-          <span class="hamburger-line line-1"></span>
-          <span class="hamburger-line line-2"></span>
-          <span class="hamburger-line line-3"></span>
+        <!-- Mobile Hamburger Button -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
         </button>
       </div>
     </div>
   </header>
 
+  <!-- MODERN FULL-SCREEN MOBILE DRAWER -->
+  <div class="mobile-nav-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <img src="images/logo.png" alt="Logo" width="36" height="36" />
+          <div class="drawer-brand-text">
+            <strong>Mümin Pusulası</strong>
+            <small>Reklamsız İbadet Asistanı</small>
+          </div>
+        </div>
+        <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Kapat">✕</button>
+      </div>
+      <ul class="drawer-nav-list">
+        <li><a href="#hero" class="drawer-link"><span class="drawer-icon">🏠</span> Ana Sayfa</a></li>
+        <li><a href="#widgets-showcase" class="drawer-link"><span class="drawer-icon">📱</span> 8 Canlı Masaüstü Widget'ı</a></li>
+        <li><a href="#features" class="drawer-link"><span class="drawer-icon">✨</span> Öne Çıkan Özellikler</a></li>
+        <li><a href="#geo-hub" class="drawer-link"><span class="drawer-icon">📍</span> 81 İl Vakit & Kıble Rehberi</a></li>
+        <li><a href="#screenshots" class="drawer-link"><span class="drawer-icon">🖼️</span> Uygulama Ekranları</a></li>
+        <li><a href="#comparison" class="drawer-link"><span class="drawer-icon">⚖️</span> Farkımız Nedir?</a></li>
+        <li><a href="#faq" class="drawer-link"><span class="drawer-icon">❓</span> Sıkça Sorulan Sorular</a></li>
+      </ul>
+      <div class="drawer-cta-cluster">
+        <a href="MuminPusulasi.apk" download="MuminPusulasi.apk" class="btn btn-store btn-apk-hero" style="width: 100%; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <div class="btn-text-block">
+            <small>Doğrudan Kurulum • 15.6 MB</small>
+            <strong>APK İndir</strong>
+          </div>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-store btn-playstore" style="width: 100%; justify-content: center;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.61-.924V2.738a2.38 2.38 0 0 1 .61-.924zM15.207 13.414l2.793 2.793-12.82 7.398 10.027-10.191zm0-2.828L5.18 0.395 18 7.793l-2.793 2.793zM16.621 12l4.896-2.826a1.414 1.414 0 0 1 0 2.452L16.621 12z"/>
+          </svg>
+          <div class="btn-text-block">
+            <small>★ 4.9 Puan</small>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <main>
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION (CINEMATIC LUXURY) -->
     <section class="hero-section" id="hero">
       <div class="container hero-container">
+        <!-- Left: Copy & CTA -->
         <div class="hero-content">
           <div class="hero-pill-badge">
-            <span class="badge-dot"></span>
-            <span class="badge-text">Hassas Astronomik Vakitler • 365 Gün Çevrimdışı</span>
+            <span class="pulse-gold"></span>
+            <span>🌙 2026 Ramazan & Ezan Vakitleri Hazır • 81 İl ve İlçe Diyanet Takvimi</span>
           </div>
 
           <h1 class="hero-title">
-            Maneviyatınızı Zamana ve <br />
-            <span class="gold-gradient-text">Yöne Mühürleyin.</span>
+            Maneviyatınızı Zamana, Yöne ve <br />
+            <span class="gold-gradient-text">Huzura Mühürleyin.</span>
           </h1>
 
           <p class="hero-description">
-            Gereksiz kalabalıktan ve reklam karmaşasından uzak; <strong>derin uyku (Doze Mode)</strong> alarmları, <strong>haptik kıble pusulası</strong>, kaza takibi ve zikirmatik ile donatılmış modern İslami yaşam asistanınız.
+            Gereksiz kalabalıktan, reklam karmaşasından ve pil sömürüsünden uzak; <strong>81 il ve ilçe Diyanet ezan vakitleri</strong>, <strong>Doze modunda şaşmayan alarmlar</strong>, <strong>haptik 3D kıble pusulası</strong>, <strong>sesli Kur'an-ı Kerim</strong> ve <strong>8 masaüstü widget'ı</strong> ile donatılmış modern İslami yaşam asistanınız.
           </p>
 
           <div class="hero-cta-group">
+            <!-- Doğrudan APK İndir (Vurgulu Zümrüt Buton) -->
+            <a href="MuminPusulasi.apk" download="MuminPusulasi.apk" class="btn btn-store btn-apk-hero" id="hero-apk-btn">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <div class="btn-text-block">
+                <small>Hemen İndir (15.6 MB)</small>
+                <strong>APK İndir</strong>
+              </div>
+            </a>
+
+            <!-- Google Play Store (Obsidian Cam Buton) -->
             <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-store btn-playstore" id="hero-playstore-btn">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.61-.924V2.738a2.38 2.38 0 0 1 .61-.924zM15.207 13.414l2.793 2.793-12.82 7.398 10.027-10.191zm0-2.828L5.18 0.395 18 7.793l-2.793 2.793zM16.621 12l4.896-2.826a1.414 1.414 0 0 1 0 2.452L16.621 12z"/>
               </svg>
               <div class="btn-text-block">
-                <small>Hemen İndirin</small>
+                <small>Resmi Mağaza • 4.9 ★</small>
                 <strong>Google Play</strong>
               </div>
             </a>
 
-            <a href="#live-demo" class="btn btn-outline" id="hero-demo-btn">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polygon points="10 8 16 12 10 16 10 8"></polygon>
-              </svg>
-              <span>Canlı Demo İncele</span>
-            </a>
-
+            <!-- QR Modal Button -->
             <button class="btn btn-secondary-subtle" id="qr-modal-open-btn" title="QR Kod ile Telefona İndir">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="7" height="7"></rect>
                 <rect x="14" y="3" width="7" height="7"></rect>
                 <rect x="14" y="14" width="7" height="7"></rect>
@@ -154,257 +265,250 @@
           <!-- Feature Highlights Tags -->
           <div class="hero-stats-row">
             <div class="stat-pill">
-              <span class="stat-icon">⚡</span>
-              <span class="stat-val">&lt; 12 MB</span>
+              <span class="stat-val">⚡ 15.6 MB</span>
               <span class="stat-lbl">Ultra Hafif</span>
             </div>
             <div class="stat-pill">
-              <span class="stat-icon">🔋</span>
-              <span class="stat-val">%100</span>
-              <span class="stat-lbl">Pil Dostu</span>
+              <span class="stat-val">🔋 &lt; %1</span>
+              <span class="stat-lbl">Pil Tüketimi</span>
             </div>
             <div class="stat-pill">
-              <span class="stat-icon">📶</span>
-              <span class="stat-val">İnternetsiz</span>
-              <span class="stat-lbl">Çevrimdışı Mod</span>
+              <span class="stat-val">📱 8 Adet</span>
+              <span class="stat-lbl">Canlı Widget</span>
             </div>
             <div class="stat-pill">
-              <span class="stat-icon">🧭</span>
-              <span class="stat-val">Hassas</span>
-              <span class="stat-lbl">Astronomik Vakit</span>
+              <span class="stat-val">📶 365 Gün</span>
+              <span class="stat-lbl">Çevrimdışı</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-val">🛡️ Doze Mode</span>
+              <span class="stat-lbl">Şaşmayan Alarm</span>
             </div>
           </div>
         </div>
 
-        <!-- HERO DEVICE MOCKUP & FLOATING CHIPS -->
+        <!-- Right: 3D Interactive Device Showcase -->
         <div class="hero-visual-wrapper">
-          <div class="device-mockup-frame">
-            <div class="phone-case">
-              <div class="phone-notch">
-                <span class="speaker"></span>
-                <span class="camera"></span>
-              </div>
-              <div class="phone-screen">
-                <img src="images/s1_home.png" alt="Mümin Pusulası Canlı Ekranı" class="screen-img" id="hero-screen-img" />
-              </div>
-            </div>
-          </div>
+          <div class="device-pedestal-glow"></div>
 
-          <!-- Floating Badge 1: Next Prayer Countdown -->
+          <!-- Floating Badges Around Device -->
           <div class="floating-chip chip-prayer">
-            <div class="chip-icon pulse-emerald">🕌</div>
+            <span class="chip-icon">🕌</span>
             <div class="chip-info">
-              <span class="chip-label">Sıradaki Vakit: İkindi</span>
-              <strong class="chip-highlight" id="hero-chip-time">01:42:15 Kaldı</strong>
+              <span class="chip-label">Sıradaki: <strong id="hero-chip-prayer-name">İkindi</strong></span>
+              <span class="chip-highlight" id="hero-chip-time">01:42:15 Kaldı</span>
             </div>
           </div>
 
-          <!-- Floating Badge 2: Qibla Compass Sensor -->
           <div class="floating-chip chip-qibla">
-            <div class="chip-icon pulse-gold">🧭</div>
+            <span class="chip-icon">🧭</span>
             <div class="chip-info">
-              <span class="chip-label">Kıble Hizalandı</span>
-              <strong class="chip-highlight">162° • Haptik Onay</strong>
+              <span class="chip-label">Kıble Hizası</span>
+              <span class="chip-highlight">162° • Haptik Onay</span>
             </div>
           </div>
 
-          <!-- Floating Badge 3: Daily Ayat -->
-          <div class="floating-chip chip-ayat">
-            <div class="chip-icon">📖</div>
-            <div class="chip-info">
-              <span class="chip-label">Günün Maneviyatı</span>
-              <strong class="chip-highlight">Bakara Suresi 186. Ayet</strong>
+          <!-- Phone Mockup Frame (Unclipped Real Aspect Ratio) -->
+          <div class="device-mockup-frame">
+            <div class="phone-earpiece-slit"></div>
+            <div class="phone-screen">
+              <img src="images/real_app_01_home.jpg" alt="Mümin Pusulası Canlı Ekranı" class="screen-img" id="hero-screen-img" />
+            </div>
+          </div>
+
+          <!-- Device Screen Controller (Docked Under Phone) -->
+          <div class="device-screen-dock">
+            <div class="dock-header">
+              <span class="dock-dot"></span>
+              <span class="dock-label">Uygulama İçi Canlı Ekranlar (Dokun ve İncele)</span>
+            </div>
+            <div class="dock-screen-pills">
+              <button class="dock-pill active" data-src="images/real_app_01_home.jpg">
+                <span class="pill-icon">🏠</span><span>Ana Sayfa</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_02_vakitler.jpg">
+                <span class="pill-icon">🕌</span><span>Vakitler</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_17_vakitler_cami_modu.jpg">
+                <span class="pill-icon">🔕</span><span>Cami Modu</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_11_kible.jpg">
+                <span class="pill-icon">🧭</span><span>Kıble</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_04_tasbeeh.jpg">
+                <span class="pill-icon">📿</span><span>Zikirmatik</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_05_kaza.jpg">
+                <span class="pill-icon">📊</span><span>Kaza Takip</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_13_duvar_kabe.jpg">
+                <span class="pill-icon">🕋</span><span>4K Duvar</span>
+              </button>
+              <button class="dock-pill" data-src="images/real_app_15_ilim_cuma.jpg">
+                <span class="pill-icon">📜</span><span>İlim & Cuma</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LIVE INTERACTIVE PREVIEW / VİTRİN -->
-    <section class="live-demo-section" id="live-demo">
+    <!-- INTERACTIVE ANDROID HOME SCREEN WIDGETS SIMULATOR -->
+    <section class="widgets-section" id="widgets-showcase">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">CANLI İNTERAKTİF SİMÜLASYON</span>
-          <h2 class="section-title">Namaz Vakitlerini & Günün Maneviyatını <span class="gold-gradient-text">Deneyimleyin</span></h2>
-          <p class="section-desc">Bulunduğunuz şehri seçin; saniyesi saniyesine işleyen geri sayım halkasını ve hassas vakit tablosunu keşfedin.</p>
+          <span class="section-tag">YENİ V1.3.3 İLE EKLENEN ÖZELLİK</span>
+          <h2 class="section-title">8 Canlı Masaüstü Widget'ı ile <br /><span class="gold-gradient-text">Maneviyat Hep Ekranınızda</span></h2>
+          <p class="section-desc">Uygulamayı açmanıza bile gerek yok! Android ana ekranınızda birebir çalışan zümrüt & altın rengi gerçek sistem widget'larını canlı test edin:</p>
         </div>
 
-        <div class="demo-interactive-grid">
-          <!-- Sol Kart: Canlı Ezan Vakitleri ve Halka Sayaç -->
-          <div class="glass-card prayer-widget-card">
-            <div class="widget-header">
-              <div class="city-selector-box">
-                <label for="city-select">Şehir Seçimi:</label>
-                <select id="city-select" class="custom-select">
-                  <option value="istanbul" selected>İstanbul, Türkiye</option>
-                  <option value="ankara">Ankara, Türkiye</option>
-                  <option value="izmir">İzmir, Türkiye</option>
-                  <option value="bursa">Bursa, Türkiye</option>
-                  <option value="konya">Konya, Türkiye</option>
-                  <option value="mekke">Mekke, Suudi Arabistan</option>
-                  <option value="medine">Medine, Suudi Arabistan</option>
-                </select>
-              </div>
-              <div class="hicri-date-badge" id="hicri-date-display">
-                🌙 16 Ramazan 1447
-              </div>
-            </div>
+        <div class="widgets-interactive-container">
+          <!-- Left: Phone Launcher Simulator with Live Widget Display -->
+          <div class="launcher-simulator">
+            <div class="launcher-wallpaper">
+              <div class="launcher-overlay"></div>
+              <div class="launcher-content">
+                <!-- Status bar -->
+                <div class="launcher-status-bar">
+                  <span>22:58</span>
+                  <span>📶 🔋 %98</span>
+                </div>
 
-            <!-- Canlı Dairesel Halka Sayaç -->
-            <div class="circular-countdown-container">
-              <svg class="circular-progress" viewBox="0 0 200 200">
-                <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
-                <circle class="circle-bar" id="progress-circle" cx="100" cy="100" r="85"></circle>
-              </svg>
-              <div class="circular-content">
-                <span class="countdown-sub" id="current-prayer-sub">İkindi Vaktine Kalan</span>
-                <span class="countdown-digits" id="live-timer-digits">01:42:15</span>
-                <span class="countdown-badge">Canlı Senkron</span>
-              </div>
-            </div>
-
-            <!-- Günün Vakit Tablosu -->
-            <div class="prayer-times-horizontal" id="prayer-times-row">
-              <div class="time-box" data-prayer="imsak">
-                <span class="time-name">İmsak</span>
-                <span class="time-hour" id="t-imsak">05:14</span>
-              </div>
-              <div class="time-box" data-prayer="gunes">
-                <span class="time-name">Güneş</span>
-                <span class="time-hour" id="t-gunes">06:41</span>
-              </div>
-              <div class="time-box" data-prayer="ogle">
-                <span class="time-name">Öğle</span>
-                <span class="time-hour" id="t-ogle">13:12</span>
-              </div>
-              <div class="time-box active-prayer" data-prayer="ikindi">
-                <span class="time-badge">Sıradaki</span>
-                <span class="time-name">İkindi</span>
-                <span class="time-hour" id="t-ikindi">16:48</span>
-              </div>
-              <div class="time-box" data-prayer="aksam">
-                <span class="time-name">Akşam</span>
-                <span class="time-hour" id="t-aksam">19:34</span>
-              </div>
-              <div class="time-box" data-prayer="yatsi">
-                <span class="time-name">Yatsı</span>
-                <span class="time-hour" id="t-yatsi">20:56</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sağ Kart: Günün Ayeti, Hadisi ve WhatsApp Paylaşımı -->
-          <div class="glass-card daily-spiritual-card">
-            <div class="spiritual-tabs">
-              <button class="spiritual-tab-btn active" data-tab="ayat">Günün Ayeti</button>
-              <button class="spiritual-tab-btn" data-tab="hadith">Günün Hadisi</button>
-              <button class="spiritual-tab-btn" data-tab="dua">Günün Duası</button>
-            </div>
-
-            <div class="spiritual-content-box" id="spiritual-content">
-              <!-- Ayet Tab -->
-              <div class="tab-pane active" id="pane-ayat">
-                <div class="arabic-script">وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ</div>
-                <p class="meal-text">"Kullarım sana beni sorduklarında bilsinler ki şüphesiz ben onlara çok yakınım. Bana dua edenin duasına icabet ederim..."</p>
-                <span class="source-tag">— Bakara Suresi, 186. Âyet</span>
-              </div>
-
-              <!-- Hadis Tab -->
-              <div class="tab-pane" id="pane-hadith">
-                <div class="arabic-script">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</div>
-                <p class="meal-text">"Ameller ancak niyetlere göredir. Herkes için ancak niyet ettiği şey vardır."</p>
-                <span class="source-tag">— Sahîh-i Buhârî, Bed'ü'l-Vahy, 1</span>
-              </div>
-
-              <!-- Dua Tab -->
-              <div class="tab-pane" id="pane-dua">
-                <div class="arabic-script">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
-                <p class="meal-text">"Ey Rabbimiz! Bize dünyada da iyilik ve güzellik ver, ahirette de iyilik ve güzellik ver ve bizi cehennem azabından koru."</p>
-                <span class="source-tag">— Bakara Suresi, 201. Âyet</span>
-              </div>
-            </div>
-
-            <div class="spiritual-footer-actions">
-              <button class="btn btn-whatsapp" id="share-whatsapp-btn">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.796.813 3.179 0 5.767-2.587 5.767-5.766.001-3.18-2.585-5.766-5.767-5.766zm9.969 5.766c0 5.518-4.482 10-10 10-1.748 0-3.385-.45-4.819-1.238l-7.181 1.882 1.916-6.993c-.878-1.487-1.39-3.218-1.39-5.065 0-5.518 4.482-10 10-10 5.518 0 10 4.482 10 10z"/>
-                </svg>
-                <span>WhatsApp'ta Paylaş</span>
-              </button>
-
-              <button class="btn btn-outline-sm" id="copy-quote-btn">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span id="copy-btn-text">Metni Kopyala</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- QIBLA COMPASS SHOWCASE -->
-    <section class="qibla-section" id="qibla-showcase">
-      <div class="container qibla-container">
-        <div class="qibla-visual">
-          <div class="interactive-compass-wrapper" id="compass-wrapper">
-            <div class="compass-ring-outer">
-              <div class="compass-dial" id="compass-dial">
-                <!-- Compass Marks -->
-                <span class="compass-dir dir-n">K</span>
-                <span class="compass-dir dir-e">D</span>
-                <span class="compass-dir dir-s">G</span>
-                <span class="compass-dir dir-w">B</span>
-                <!-- Kaaba Needle -->
-                <div class="kaaba-needle" id="kaaba-needle">
-                  <div class="needle-tip">
-                    <span class="kaaba-icon">🕋</span>
+                <!-- Active Live Widget (Authentic Cropped Android Widget) -->
+                <div class="launcher-widget-stage" id="launcher-widget-stage">
+                  <div class="real-widget-wrapper">
+                    <img src="images/widget_real_01_tablo.png" alt="Namaz Vakitleri Tablosu Canlı Widget" class="real-widget-graphic" id="launcher-active-widget-img" />
+                    <div class="widget-live-badge-bar">
+                      <span class="live-green-dot"></span>
+                      <span id="widget-type-badge">4×2 Android Sistem Widget'ı</span>
+                    </div>
                   </div>
+                </div>
+
+                <!-- Android Dock -->
+                <div class="launcher-dock">
+                  <div class="dock-icon">📞</div>
+                  <div class="dock-icon">💬</div>
+                  <div class="dock-icon active-app">🧭</div>
+                  <div class="dock-icon">📷</div>
                 </div>
               </div>
             </div>
-            <div class="compass-haptic-glow" id="compass-glow"></div>
-            <div class="compass-angle-badge" id="compass-angle-text">162° Kâbe Hizası</div>
           </div>
-        </div>
 
-        <div class="qibla-info">
-          <span class="section-tag">DONANIM DÜZEYİNDE HASSASİYET</span>
-          <h2 class="section-title">Sensör Füzyonlu <br /><span class="gold-gradient-text">Haptik Kıble Pusulası</span></h2>
-          <p class="section-desc">
-            Cihazınızın ivmeölçer ve manyetometre sensörlerini mikrosaniye hassasiyetle birleştiren füzyon motoru sayesinde, Kâbe-i Muazzama koordinatlarına (21.4225° N, 39.8262° E) anında yönelin.
-          </p>
+          <!-- Right: Interactive Widget Selector List -->
+          <div class="widget-selector-pane">
+            <span class="section-tag">İNTERAKTİF TEST EDİN</span>
+            <h3 style="font-size: 1.85rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem;">
+              Bir Widget Seçin, <span class="gold-gradient-text">Telefonda Görün</span>
+            </h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Aşağıdaki 8 resmi widget'tan birine dokunarak Android ana ekranında nasıl göründüğünü anında canlı olarak test edin:
+            </p>
 
-          <ul class="feature-checklist">
-            <li>
-              <div class="check-icon">✓</div>
-              <div>
-                <strong>Haptik Titreşimli Kilitlenme:</strong>
-                <p>Kıble açısına ulaştığınızda telefonunuz hafifçe titreyerek ekrana bakmadan doğru yönü teyit eder.</p>
-              </div>
-            </li>
-            <li>
-              <div class="check-icon">✓</div>
-              <div>
-                <strong>Manyetik Sapma Düzeltmesi (WMM):</strong>
-                <p>Dünya manyetik modelini kullanarak bulunduğunuz konuma özel gerçek kuzey sapmasını otomatik hesaplar.</p>
-              </div>
-            </li>
-            <li>
-              <div class="check-icon">✓</div>
-              <div>
-                <strong>İnternetsiz ve GPS Bağımsız:</strong>
-                <p>Çölde, uçakta veya bodrum katlarda; internet bağlantısı olmaksızın kusursuz çalışır.</p>
-              </div>
-            </li>
-          </ul>
+            <div class="widget-selector-grid">
+              <button class="widget-choice-btn active" data-widget="table">
+                <span class="choice-icon">🕌</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>1. Namaz Vakit Tablosu</strong>
+                    <span class="widget-size-pill">4×2</span>
+                  </div>
+                  <small>Günün 6 Vakti • Ankara & 81 İl • Canlı Geri Sayım</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="next">
+                <span class="choice-icon">⏱️</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>2. Sıradaki Vakit</strong>
+                    <span class="widget-size-pill">3×1</span>
+                  </div>
+                  <small>Kompakt Sayaç • Kalan Süre • Zümrüt Hilal</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="ayah">
+                <span class="choice-icon">📖</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>3. Günün Âyet-i Kerîmesi</strong>
+                    <span class="widget-size-pill">3×1</span>
+                  </div>
+                  <small>Mushaf Hattı Arapça & Türkçe Meal • Ra'd Suresi</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="tasbeeh">
+                <span class="choice-icon">📿</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>4. Canlı Zikirmatik</strong>
+                    <span class="widget-size-pill">2×2</span>
+                  </div>
+                  <small>+1 Zikir Çek Butonu • Sıfırlama • Canlı Sayaç</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="kaza">
+                <span class="choice-icon">📊</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>5. Kaza Namazı Takibi</strong>
+                    <span class="widget-size-pill">3×1</span>
+                  </div>
+                  <small>Sabah, Öğle, İkindi, Akşam, Yatsı + 7 Gün Zincir</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="ramadan">
+                <span class="choice-icon">🌙</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>6. Ramazan İftar Sayacı</strong>
+                    <span class="widget-size-pill">3×1</span>
+                  </div>
+                  <small>İftara & Sahura Kalan Süre • İftar Duası</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="dua">
+                <span class="choice-icon">🤲</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>7. Günün Duası</strong>
+                    <span class="widget-size-pill">3×1</span>
+                  </div>
+                  <small>Sahih Me'sur Dualar • Ebû Dâvûd & Buhârî</small>
+                </div>
+              </button>
+
+              <button class="widget-choice-btn" data-widget="player">
+                <span class="choice-icon">🎧</span>
+                <div class="choice-info">
+                  <div class="choice-head">
+                    <strong>8. Peygamberler Tarihi</strong>
+                    <span class="widget-size-pill">3×1</span>
+                  </div>
+                  <small>Sesli Kıssa Dinleme • Hz. Yusuf (a.s.) • Çalma Çubuğu</small>
+                </div>
+              </button>
+            </div>
+
+            <!-- Dynamic Explanatory Summary -->
+            <div class="widget-detail-summary" id="widget-detail-summary">
+              <h4 id="widget-summary-title">🕌 Namaz Vakitleri Tablosu Widget'ı (Geniş 4x2)</h4>
+              <p id="widget-summary-desc">Günün 6 vaktini, bulunulan şehri ve sıradaki namaza kalan canlı süreyi ana ekranınızda altın ve zümrüt detaylarla sergiler. Yenile butonuna gerek kalmadan dakika dakika senkronize kalır.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- BENTO GRID: APP FEATURES -->
+
+
+    <!-- CORE FEATURES BENTO GRID -->
     <section class="features-section" id="features">
       <div class="container">
         <div class="section-header text-center">
@@ -414,7 +518,7 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Card 1: Doze Mode Ezan Alarmları (Large) -->
+          <!-- Card 1: Doze Mode (Large) -->
           <div class="bento-item bento-large glass-card">
             <div class="bento-icon-wrapper gold-glow">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
@@ -425,28 +529,27 @@
             <div class="bento-badge">Derin Uyku Güvencesi</div>
             <h3 class="bento-title">Doze Mode Korumalı Ezan Alarmları</h3>
             <p class="bento-text">
-              Android cihazlar gece derin uykuya (`Doze Mode`) geçtiğinde birçok uygulama bildirim gönderemez. Mümin Pusulası, doğrudan yerel `AlarmManager` mimarisiyle çalışır; sabah ezanı dahil hiçbir vakti asla kaçırmazsınız.
+              Android cihazlar gece derin uykuya (<code>Doze Mode</code>) geçtiğinde standart bildirimler susturulur. Mümin Pusulası, doğrudan sistem çekirdeğindeki <code>AlarmManager.setExactAndAllowWhileIdle()</code> protokolüyle çalışır; sabah ezanı dahil hiçbir vakti asla kaçırmazsınız.
             </p>
             <div class="bento-chip-row">
-              <span>🔔 15 dk Önce Hatırlatıcı</span>
-              <span>🔊 Ezan Sesi Seçenekleri</span>
-              <span>📴 Çevrimdışı Çalışma</span>
+              <span>🔔 15-30 dk Önce Hatırlatıcı</span>
+              <span>🔊 Ezan Sesi & Titreşim Seçenekleri</span>
+              <span>📴 %100 Çevrimdışı Çalışma</span>
             </div>
           </div>
 
-          <!-- Card 2: Haptik Zikirmatik -->
+          <!-- Card 2: 81 İl ve İlçe -->
           <div class="bento-item glass-card">
             <div class="bento-icon-wrapper emerald-glow">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"></circle>
-                <circle cx="12" cy="12" r="3"></circle>
-                <line x1="12" y1="3" x2="12" y2="6"></line>
-                <line x1="12" y1="18" x2="12" y2="21"></line>
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
             </div>
-            <h3 class="bento-title">Haptik Dijital Zikirmatik</h3>
+            <h3 class="bento-title">81 İl ve Tüm İlçeler</h3>
             <p class="bento-text">
-              Ekrana bakmadan tüm yüzeye dokunarak zikir çekin. Her 33'lük turda özel ritmik titreşim ile saymayı kolaylaştırır, kaldığınız yeri otomatik saklar.
+              Diyanet İşleri Başkanlığı takvimi ile tam uyumlu vakitler. İnternet yoksa yüksek hassasiyetli yerel astronomik güneş formülleri anında devreye girer.
             </p>
           </div>
 
@@ -457,13 +560,13 @@
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
             </div>
-            <h3 class="bento-title">Cuma Tebrik & WhatsApp Stüdyosu</h3>
+            <h3 class="bento-title">Cuma Tebrik & Kart Stüdyosu</h3>
             <p class="bento-text">
-              Cuma günleri otomatik aktifleşen altın & zümrüt tebrik kartları. Adınızı ekleyin, tek tıkla şık formatlanmış metinle sevdiklerinizin WhatsApp'ına gönderin.
+              Cuma günleri otomatik aktifleşen altın & zümrüt tebrik kartları. Kendi isminizi ekleyin, tek dokunuşla sevdiklerinizin WhatsApp'ına estetik formatta gönderin.
             </p>
           </div>
 
-          <!-- Card 4: Kaza Namazı Çetelesi & İbadet Zinciri -->
+          <!-- Card 4: Kaza Namazı Çetelesi -->
           <div class="bento-item glass-card">
             <div class="bento-icon-wrapper emerald-glow">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
@@ -472,28 +575,15 @@
                 <path d="m9 14 2 2 4-4"></path>
               </svg>
             </div>
-            <h3 class="bento-title">Kaza Çetelesi & Zinciri Kırma</h3>
+            <h3 class="bento-title">Kaza Çetelesi & İbadet Zinciri</h3>
             <p class="bento-text">
-              5 vakit, Vitir ve Oruç kaza borçlarınızı (+ / -) tek dokunuşla tutun. "İbadet Zinciri (Streak)" ile günlük düzeninizi istatistiklerle güçlendirin.
+              5 vakit, Vitir ve Oruç kaza borçlarınızı (+ / -) tek dokunuşla tutun. "Zinciri Kırma (Streak)" ile günlük düzeninizi istatistiklerle güçlendirin.
             </p>
           </div>
 
-          <!-- Card 5: Ramazan İftar & Sahur Sayacı -->
+          <!-- Card 5: Akıllı Cami Modu -->
           <div class="bento-item glass-card">
             <div class="bento-icon-wrapper gold-glow">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </div>
-            <h3 class="bento-title">Ramazan Özel: İftar & Sahur Sayacı</h3>
-            <p class="bento-text">
-              Gündüz iftara, gece sahura (imsak) kalan süreyi sayan dinamik sayaç. İftar duaları ve oruç niyetleri daima elinizin altında.
-            </p>
-          </div>
-
-          <!-- Card 6: Akıllı Cami Modu (Auto Mute) -->
-          <div class="bento-item glass-card">
-            <div class="bento-icon-wrapper emerald-glow">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                 <line x1="23" y1="9" x2="17" y2="15"></line>
@@ -502,137 +592,164 @@
             </div>
             <h3 class="bento-title">Akıllı Cami Modu</h3>
             <p class="bento-text">
-              Ezan vakti girdiğinde telefonunuzu otomatik olarak sessize / titreşime alır. Namaz tamamlandıktan (30 dakika sonra) sonra cihazı eski ses moduna geri döndürür.
-            </p>
-          </div>
-
-          <!-- Card 7: 2026 Dini Günler & Kandil Takvimi -->
-          <div class="bento-item glass-card">
-            <div class="bento-icon-wrapper gold-glow">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-            <h3 class="bento-title">Hicri & Dini Günler Takvimi</h3>
-            <p class="bento-text">
-              Hicri ve miladi takvim hesaplamalarına göre tüm kandiller, Ramazan Bayramı, Kurban Bayramı ve Aşure günü için kalan gün sayaçları.
+              Ezan vakti girdiğinde telefonunuzu otomatik olarak sessize / titreşime alır. Namaz tamamlandıktan sonra cihazı eski ses moduna otomatik geri döndürür.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS SHOWCASE SLIDER -->
-    <section class="screenshots-section" id="screenshots">
+    <!-- 81 İL EZAN VAKİTLERİ VE YEREL KIBLE REHBERİ (SEO & GEO HUB) -->
+    <section class="geo-section" id="geo-hub">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">UYGULAMA ARAYÜZÜ</span>
-          <h2 class="section-title">Sade, Akıcı ve <span class="gold-gradient-text">Göz Yormayan Tasarım</span></h2>
-          <p class="section-desc">Gözlerinizi dinlendiren karanlık mod zemin üzerine zümrüt ve altın detaylarla inşa edilmiş temiz deneyim.</p>
+          <span class="section-tag">TÜRKİYE GENELİ 81 İL & İLÇE ENTEGRASYONU</span>
+          <h2 class="section-title">81 İl ve 973 İlçede <span class="gold-gradient-text">Şaşmayan Diyanet Vakitleri</span></h2>
+          <p class="section-desc">Mümin Pusulası; İstanbul'dan Kars'a, İzmir'den Diyarbakır'a tüm Türkiye'nin astronomik namaz vakitlerini ve pusula sapma açılarını cihazınızda saklar. İnternetiniz olmasa dahi saniyesi şaşmaz.</p>
         </div>
 
-        <!-- Screenshots Gallery Nav -->
-        <div class="screenshots-tabs">
-          <button class="screen-tab active" data-screen="0">🏠 Ana Sayfa</button>
-          <button class="screen-tab" data-screen="1">🕌 Ezan Vakitleri</button>
-          <button class="screen-tab" data-screen="2">🧭 Kıble Pusulası</button>
-          <button class="screen-tab" data-screen="3">📋 Kaza Takibi</button>
-          <button class="screen-tab" data-screen="4">📅 Hicri Takvim</button>
-        </div>
+        <div class="geo-showcase-card glass-card">
+          <!-- City Quick Selector -->
+          <div class="geo-selector-header">
+            <span class="geo-selector-title">📍 Popüler İl Vakit & Kıble Rehberi:</span>
+            <div class="geo-city-chips" id="geo-city-chips">
+              <button class="geo-chip active" data-city="istanbul" data-plate="34" data-qibla="151°" data-desc="T.C. Diyanet İşleri Başkanlığı İstanbul takvimiyle %100 senkronize ezan vakitleri ve 151° pusula açısı.">İstanbul</button>
+              <button class="geo-chip" data-city="ankara" data-plate="06" data-qibla="162°" data-desc="Başkent Ankara ve tüm ilçeleri için anlık ezan saatleri, iftar sayacı ve 162° haptik kıble doğrulaması.">Ankara</button>
+              <button class="geo-chip" data-city="izmir" data-plate="35" data-qibla="144°" data-desc="Ege bölgesinin referans vakitleri, 144° kıble yönü ve Doze modunda şaşmayan sabah namazı alarmları.">İzmir</button>
+              <button class="geo-chip" data-city="bursa" data-plate="16" data-qibla="152°" data-desc="Ulu Şehir Bursa'nın ezan vakitleri, iftara kalan canlı süre ve 152° pusula istikameti.">Bursa</button>
+              <button class="geo-chip" data-city="antalya" data-plate="07" data-qibla="158°" data-desc="Akdeniz kıyısında 158° hassas kıble açısı ve 365 gün kesintisiz çevrimdışı namaz vakitleri.">Antalya</button>
+              <button class="geo-chip" data-city="konya" data-plate="42" data-qibla="164°" data-desc="Mevlana diyarı Konya'da 164° kıble açısı ve Akıllı Cami Modu ile sessize alma güvencesi.">Konya</button>
+              <button class="geo-chip" data-city="adana" data-plate="01" data-qibla="171°" data-desc="Çukurova için 171° kıble açısı ve Diyanet namaz vakitleri tablosu ana ekran widget'ı.">Adana</button>
+              <button class="geo-chip" data-city="gaziantep" data-plate="27" data-qibla="175°" data-desc="Güneydoğu'nun kadim kenti Gaziantep'te 175° kıble açısı ve iftara kalan süre sayacı.">Gaziantep</button>
+              <button class="geo-chip" data-city="diyarbakir" data-plate="21" data-qibla="182°" data-desc="Diyarbakır ve çevre ilçelerde 182° kıble açısı, internetsiz astronomik güneş hesaplama.">Diyarbakır</button>
+              <button class="geo-chip" data-city="trabzon" data-plate="61" data-qibla="176°" data-desc="Karadeniz yaylalarında internet çekmese bile 176° kıble açısı ve tam vakit doğruluğu.">Trabzon</button>
+            </div>
+          </div>
 
-        <!-- Screenshots Carousel Container -->
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="carousel-track">
-            <!-- Screen 1 -->
-            <div class="carousel-slide active">
-              <div class="slide-mockup">
-                <img src="images/s1_home.png" alt="Mümin Pusulası Ana Sayfa" />
+          <!-- Dynamic Active City Display -->
+          <div class="geo-city-display">
+            <div class="geo-city-header">
+              <div class="geo-city-meta">
+                <span class="geo-plate-badge" id="geo-plate">34</span>
+                <div>
+                  <h3 class="geo-city-name" id="geo-city-name">İstanbul Ezan Vakitleri & Kıble İstikameti</h3>
+                  <p class="geo-city-status" id="geo-city-status">T.C. Diyanet İşleri Başkanlığı İstanbul takvimiyle %100 senkronize ezan vakitleri ve 151° pusula açısı.</p>
+                </div>
               </div>
-              <div class="slide-caption">
-                <h4>Günün Maneviyatı ve Halka Sayaç</h4>
-                <p>Tek bakışta vakte kalan süre, günün ayeti, hadisi ve hicri takvim.</p>
+              <div class="geo-qibla-badge">
+                <span class="geo-qibla-label">Kıble Açısı</span>
+                <strong class="geo-qibla-val" id="geo-qibla-angle">151° Güneydoğu</strong>
               </div>
             </div>
 
-            <!-- Screen 2 -->
-            <div class="carousel-slide">
-              <div class="slide-mockup">
-                <img src="images/02_screenshot_1_vakitler.png" alt="Ezan Vakitleri" />
+            <div class="geo-features-trio">
+              <div class="geo-trio-item">
+                <span class="trio-icon">📡</span>
+                <div>
+                  <strong>%100 Çevrimdışı Çalışma</strong>
+                  <p>Yeraltı metrosunda, tünelde veya dağda olsanız dahi yerel GPS formülleriyle internetsiz hesaplanır.</p>
+                </div>
               </div>
-              <div class="slide-caption">
-                <h4>Hassas Ezan Vakit Tablosu</h4>
-                <p>365 gün internetsiz astronomik hesaplama ve vakit alarmları.</p>
+              <div class="geo-trio-item">
+                <span class="trio-icon">🕌</span>
+                <div>
+                  <strong>Akıllı Cami Modu</strong>
+                  <p>Bulunduğunuz şehrin ezan saatinde telefonunuzu otomatik sessize alır, cemaat namazında mahcubiyeti engeller.</p>
+                </div>
               </div>
-            </div>
-
-            <!-- Screen 3 -->
-            <div class="carousel-slide">
-              <div class="slide-mockup">
-                <img src="images/03_screenshot_2_kible.png" alt="Kıble Pusulası" />
-              </div>
-              <div class="slide-caption">
-                <h4>Haptik Onaylı Kıble Pusulası</h4>
-                <p>Kabe'ye hizalandığında yeşil halka ile titreyen donanım pusulası.</p>
-              </div>
-            </div>
-
-            <!-- Screen 4 -->
-            <div class="carousel-slide">
-              <div class="slide-mockup">
-                <img src="images/04_screenshot_3_kaza_takip.png" alt="Kaza Namazı Çetelesi" />
-              </div>
-              <div class="slide-caption">
-                <h4>Kaza Namazı & Oruç Çetelesi</h4>
-                <p>Borçlarınızı kolayca sayın, ibadet zincirinizi hiç kırmayın.</p>
-              </div>
-            </div>
-
-            <!-- Screen 5 -->
-            <div class="carousel-slide">
-              <div class="slide-mockup">
-                <img src="images/06_screenshot_5_hicri_takvim.png" alt="Hicri Takvim ve Dini Günler" />
-              </div>
-              <div class="slide-caption">
-                <h4>2026 Kandil ve Dini Günler</h4>
-                <p>Tüm mübarek gün ve geceler için geri sayım sayacı.</p>
+              <div class="geo-trio-item">
+                <span class="trio-icon">🛡️</span>
+                <div>
+                  <strong>Doze Mode Korumalı Alarm</strong>
+                  <p>Android'in pil tasarrufu uykusu sabah ezanını susturamaz; saniyesi saniyesine güvenilir alarm çalar.</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Carousel Navigation Controls -->
+    <!-- SCREENSHOTS SHOWCASE CAROUSEL (ALL 8 SCREENS) -->
+    <section class="screenshots-section" id="screenshots">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">UYGULAMA ARAYÜZÜ VİTRİNİ</span>
+          <h2 class="section-title">Sade, Akıcı ve <span class="gold-gradient-text">Göz Yormayan Tasarım</span></h2>
+          <p class="section-desc">Gözlerinizi dinlendiren karanlık mod zemin üzerine zümrüt ve altın detaylarla inşa edilmiş güncel ekranlarımız:</p>
+        </div>
+
+        <div class="screenshots-tabs">
+          <button class="screen-tab active" data-screen="0">🏠 Ana Sayfa</button>
+          <button class="screen-tab" data-screen="1">🕌 Vakitler</button>
+          <button class="screen-tab" data-screen="2">🔕 Cami Modu</button>
+          <button class="screen-tab" data-screen="3">🧭 Kıble</button>
+          <button class="screen-tab" data-screen="4">📿 Zikirmatik</button>
+          <button class="screen-tab" data-screen="5">📊 Kaza Takip</button>
+          <button class="screen-tab" data-screen="6">🔥 İbadet Zinciri</button>
+          <button class="screen-tab" data-screen="7">🌙 Ramazan</button>
+          <button class="screen-tab" data-screen="8">🤲 İftar Duaları</button>
+          <button class="screen-tab" data-screen="9">🎧 Peygamberler</button>
+          <button class="screen-tab" data-screen="10">✨ Sahabe</button>
+          <button class="screen-tab" data-screen="11">📅 Kandiller</button>
+          <button class="screen-tab" data-screen="12">📖 Elifba</button>
+          <button class="screen-tab" data-screen="13">📜 Cuma Tebrik</button>
+          <button class="screen-tab" data-screen="14">💡 Günün Âyeti</button>
+          <button class="screen-tab" data-screen="15">🕋 4K Kâbe</button>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-slide"><img src="images/real_app_01_home.jpg" alt="Ana Sayfa ve Canlı Vakitler" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_02_vakitler.jpg" alt="Ezan Vakitleri ve Hatırlatıcılar" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_17_vakitler_cami_modu.jpg" alt="Akıllı Cami Modu ve Vakit Bildirimleri" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_11_kible.jpg" alt="3D Hassas Kıble Pusulası" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_04_tasbeeh.jpg" alt="Canlı Zikirmatik ve Haptik Tesbih" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_05_kaza.jpg" alt="Kaza Namazı ve Oruç Çetelesi" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_07_zincir.jpg" alt="7 Günlük İbadet Zinciri ve Başarılar" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_06_ramazan.jpg" alt="Ramazan İmsakiyesi ve Canlı Sayaç" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_18_ramazan_dualar.jpg" alt="İftar ve Sahur Me'sur Duaları" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_08_peygamberler.jpg" alt="Sesli Peygamberler Tarihi" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_09_sahabe.jpg" alt="Aşere-i Mübeşşere ve Sahabe Hayatları" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_10_kandiller.jpg" alt="Dini Günler ve Kandil Takvimi" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_14_elifba.jpg" alt="Kur'an Elifba ve Tecvid Rehberi" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_15_ilim_cuma.jpg" alt="İlim Dünyası ve Cuma Tebrik Kartları" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_16_ilim_hadis.jpg" alt="Günün Âyeti, Hadisi ve Duâsı" loading="lazy" /></div>
+            <div class="carousel-slide"><img src="images/real_app_13_duvar_kabe.jpg" alt="4K Kâbe-i Muazzama Duvar Kâğıdı" loading="lazy" /></div>
+          </div>
+        </div>
+
         <div class="carousel-controls">
-          <button class="carousel-btn prev-btn" id="carousel-prev" aria-label="Önceki Ekran">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
+          <button class="carousel-btn prev-btn" id="carousel-prev" aria-label="Önceki">‹</button>
           <div class="carousel-dots" id="carousel-dots">
             <span class="dot active" data-index="0"></span>
             <span class="dot" data-index="1"></span>
             <span class="dot" data-index="2"></span>
             <span class="dot" data-index="3"></span>
             <span class="dot" data-index="4"></span>
+            <span class="dot" data-index="5"></span>
+            <span class="dot" data-index="6"></span>
+            <span class="dot" data-index="7"></span>
+            <span class="dot" data-index="8"></span>
+            <span class="dot" data-index="9"></span>
+            <span class="dot" data-index="10"></span>
+            <span class="dot" data-index="11"></span>
+            <span class="dot" data-index="12"></span>
+            <span class="dot" data-index="13"></span>
+            <span class="dot" data-index="14"></span>
+            <span class="dot" data-index="15"></span>
           </div>
-          <button class="carousel-btn next-btn" id="carousel-next" aria-label="Sonraki Ekran">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+          <button class="carousel-btn next-btn" id="carousel-next" aria-label="Sonraki">›</button>
         </div>
       </div>
     </section>
 
-    <!-- COMPARISON TABLE: NEDEN MÜMİN PUSULASI? -->
+    <!-- COMPARISON TABLE -->
     <section class="comparison-section" id="comparison">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">FARKIMIZ NEDİR?</span>
-          <h2 class="section-title">Mümin Pusulası vs <span class="gold-gradient-text">Klasik Uygulamalar</span></h2>
-          <p class="section-desc">Piyasadaki hantal ve reklam dolu uygulamaların aksine, Mümin Pusulası sadece ibadetinize odaklanır.</p>
+          <h2 class="section-title">Mümin Pusulası v1.3.3 vs <span class="gold-gradient-text">Klasik Uygulamalar</span></h2>
         </div>
 
         <div class="table-responsive-wrapper glass-card">
@@ -642,8 +759,8 @@
                 <th>Özellik / Kriter</th>
                 <th class="highlight-col">
                   <div class="table-brand">
-                    <img src="images/logo.png" alt="Logo" class="table-logo" />
-                    <span>Mümin Pusulası</span>
+                    <img src="images/logo.png" alt="Logo" width="28" height="28" />
+                    <span>Mümin Pusulası v1.3.3</span>
                   </div>
                 </th>
                 <th>Klasik Uygulamalar</th>
@@ -651,39 +768,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Pil ve Şarj Tüketimi</strong></td>
-                <td class="highlight-col"><span class="badge-win">🔋 &lt; %1 Günlük Pil Dostu</span></td>
-                <td><span class="badge-lose">⚠️ %8 - %15 Yüksek Şarj Tüketimi</span></td>
-              </tr>
-              <tr>
                 <td><strong>Uygulama Boyutu</strong></td>
-                <td class="highlight-col"><span class="badge-win">⚡ &lt; 12 MB (Saf Kotlin Native)</span></td>
+                <td class="highlight-col"><span class="badge-win">⚡ 15.6 MB (Saf Kotlin Native)</span></td>
                 <td><span class="badge-lose">💾 80 - 150 MB (Hantal kütüphaneler)</span></td>
               </tr>
               <tr>
-                <td><strong>Derin Uyku (Doze Mode) Alarmı</strong></td>
-                <td class="highlight-col"><span class="badge-win">🛡️ Kesintisiz Çalar (AlarmManager)</span></td>
-                <td><span class="badge-lose">❌ Sistem Uyurken Çalmayan Bildirimler</span></td>
+                <td><strong>Pil Tüketimi</strong></td>
+                <td class="highlight-col"><span class="badge-win">🔋 &lt; %1 Günlük Şarj</span></td>
+                <td><span class="badge-lose">⚠️ %8 - %15 Yüksek Şarj Kaybı</span></td>
               </tr>
               <tr>
-                <td><strong>İnternet Bağlantı Zorunluluğu</strong></td>
-                <td class="highlight-col"><span class="badge-win">📶 %100 Çevrimdışı Çalışabilir</span></td>
+                <td><strong>Masaüstü Widget'ları</strong></td>
+                <td class="highlight-col"><span class="badge-win">📱 8 Adet Canlı Widget</span></td>
+                <td><span class="badge-lose">❌ 1-2 Basit veya Ücretli</span></td>
+              </tr>
+              <tr>
+                <td><strong>Doze Mode Ezan Alarmı</strong></td>
+                <td class="highlight-col"><span class="badge-win">🛡️ Kesintisiz Çalar (AlarmManager)</span></td>
+                <td><span class="badge-lose">❌ Sistem Uykusunda Çalmayan Bildirimler</span></td>
+              </tr>
+              <tr>
+                <td><strong>İnternetsiz Çalışma</strong></td>
+                <td class="highlight-col"><span class="badge-win">📶 365 Gün %100 Çevrimdışı</span></td>
                 <td><span class="badge-lose">⚠️ Sürekli İnternet & Veri Talebi</span></td>
               </tr>
               <tr>
-                <td><strong>Kıble Hassasiyeti</strong></td>
-                <td class="highlight-col"><span class="badge-win">🧭 Sensör Füzyonu & Haptik Titreşim</span></td>
-                <td><span class="badge-lose">❌ Titreşimsiz, Gecikmeli Pusula</span></td>
-              </tr>
-              <tr>
                 <td><strong>Kullanıcı Gizliliği</strong></td>
-                <td class="highlight-col"><span class="badge-win">🔒 Konum Asla Paylaşılmaz, Cihazda Kalır</span></td>
-                <td><span class="badge-lose">⚠️ 3. Taraf Reklam Ağlarına Konum Takibi</span></td>
-              </tr>
-              <tr>
-                <td><strong>Reklam Deneyimi</strong></td>
-                <td class="highlight-col"><span class="badge-win">✨ Maneviyata Saygılı, Temiz Arayüz</span></td>
-                <td><span class="badge-lose">❌ Aniden Çıkan Tam Ekran Sesli Reklamlar</span></td>
+                <td class="highlight-col"><span class="badge-win">🔒 Konum Asla Cihazdan Çıkmaz</span></td>
+                <td><span class="badge-lose">⚠️ Reklam Ağlarına Konum Takibi</span></td>
               </tr>
             </tbody>
           </table>
@@ -691,121 +803,95 @@
       </div>
     </section>
 
-    <!-- FAQ SECTION (ACCORDION) -->
+    <!-- FAQ ACCORDION -->
     <section class="faq-section" id="faq">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">SIKÇA SORULAN SORULAR</span>
           <h2 class="section-title">Aklınıza Takılan <span class="gold-gradient-text">Sorular ve Yanıtları</span></h2>
-          <p class="section-desc">Mümin Pusulası hakkında merak ettiğiniz tüm detaylar.</p>
         </div>
 
         <div class="faq-accordion-wrapper">
-          <!-- Item 1 -->
           <div class="faq-item glass-card active">
             <button class="faq-question">
               <span>Uygulama internet bağlantısı olmadan da namaz vakitlerini hesaplar mı?</span>
               <span class="faq-arrow">▾</span>
             </button>
             <div class="faq-answer">
-              <p>
-                <strong>Evet, kesinlikle!</strong> Mümin Pusulası, yüksek hassasiyetli astronomik güneş açısı ve koordinat hesaplama motorunu yerel olarak cihazınızda barındırır. Uygulamayı bir kez açıp şehrinizi belirledikten sonra 365 gün boyunca tek bir bayt dahi internete bağlanmadan vakitleri saniyesi saniyesine güvenle hesaplar.
-              </p>
+              <p><strong>Evet, kesinlikle!</strong> Mümin Pusulası, yüksek hassasiyetli astronomik formülleri yerel olarak cihazınızda barındırır. Uygulamayı bir kez açıp şehrinizi belirledikten sonra 365 gün boyunca tek bir bayt dahi internete bağlanmadan vakitleri saniyesi saniyesine güvenle hesaplar.</p>
             </div>
           </div>
 
-          <!-- Item 2 -->
           <div class="faq-item glass-card">
             <button class="faq-question">
-              <span>Sabah namazı ezanında telefonum uyku modundayken alarmlar çalar mı?</span>
+              <span>Sabah namazı ezanında telefonum uyku modundayken alarmlar kesin çalar mı?</span>
               <span class="faq-arrow">▾</span>
             </button>
             <div class="faq-answer">
-              <p>
-                Pek çok ezan uygulamasının en büyük eksiği, Android'in derin uyku (`Doze Mode`) sistemine takılıp sabah bildirimlerini geciktirmesidir. Mümin Pusulası, sistem seviyesinde <code>AlarmManager.setExactAndAllowWhileIdle()</code> protokolüyle tasarlanmıştır. Telefonunuz ekranı kapalı, kilitli ve derin uykuda olsa bile belirlediğiniz vakitte saniyesi şaşmadan çalar.
-              </p>
+              <p>Mümin Pusulası, doğrudan sistem seviyesindeki <code>AlarmManager.setExactAndAllowWhileIdle()</code> protokolüyle tasarlanmıştır. Telefonunuz ekranı kapalı, kilitli ve derin uykuda olsa bile belirlediğiniz vakitte saniyesi şaşmadan çalar.</p>
             </div>
           </div>
 
-          <!-- Item 3 -->
           <div class="faq-item glass-card">
             <button class="faq-question">
-              <span>Kıble pusulası için özel bir kalibrasyon gerekiyor mu?</span>
+              <span>Yeni eklenen 8 masaüstü widget'ını nasıl eklerim?</span>
               <span class="faq-arrow">▾</span>
             </button>
             <div class="faq-answer">
-              <p>
-                Tüm pusula uygulamalarında olduğu gibi, telefonunuzun manyetik sensörünü kalibre etmek için cihazı havada 8 (sonsuzluk) işareti çizecek şekilde birkaç saniye çevirmeniz yeterlidir. Mümin Pusulası, Dünya Manyetik Modeli (WMM) ile gerçek coğrafi kuzey sapmasını düzelterek Kâbe koordinatına tam kilitlendiğinde haptik titreşimle onay verir.
-              </p>
+              <p>Telefonunuzun ana ekranında boş bir alana uzun basın ve açılan menüden <strong>"Widget'lar"</strong> seçeneğine dokunun. Listeden <strong>Mümin Pusulası</strong>'nı seçerek 8 farklı widget'tan dilediğinizi ekranınıza ekleyebilirsiniz.</p>
             </div>
           </div>
 
-          <!-- Item 4 -->
-          <div class="faq-item glass-card">
-            <button class="faq-question">
-              <span>Cuma Tebrik Stüdyosu nasıl çalışıyor?</span>
-              <span class="faq-arrow">▾</span>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Her Cuma günü ana sayfada otomatik olarak altın ve zümrüt detaylı özel Cuma Tebrik Kartı aktifleşir. Kendi isminizi ekleyebilir ve tek bir dokunuşla hazır, estetik formatlanmış Cuma hadisi ve tebrik mesajını doğrudan WhatsApp veya diğer mesajlaşma uygulamaları üzerinden sevdiklerinizle paylaşabilirsiniz.
-              </p>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
           <div class="faq-item glass-card">
             <button class="faq-question">
               <span>Kişisel verilerim veya konum bilgilerim sunuculara yükleniyor mu?</span>
               <span class="faq-arrow">▾</span>
             </button>
             <div class="faq-answer">
-              <p>
-                <strong>Hayır!</strong> Mümin Pusulası, kullanıcı gizliliğine tam saygı duyan bir mimariye sahiptir. Konum bilginiz sadece namaz vakitlerini ve kıble açısını cihazınızın kendi hafızasında hesaplamak için kullanılır; hiçbir uzak sunucuya veya 3. taraf veri analitiği şirketine asla iletilmez.
-              </p>
+              <p><strong>Hayır!</strong> Konum bilginiz sadece namaz vakti ve kıble açısı hesaplaması için telefonunuzun hafızasında işlenir; hiçbir uzak sunucuya veya 3. taraf analiz şirketine asla iletilmez.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DOWNLOAD CALL TO ACTION SECTION -->
+    <!-- DOWNLOAD CALL TO ACTION -->
     <section class="download-cta-section" id="download">
       <div class="container">
         <div class="cta-banner-card glass-card">
           <div class="cta-content">
-            <div class="cta-badge">Hemen Ücretsiz İndirin</div>
+            <span class="section-tag">HEMEN ÜCRETSİZ İNDİRİN</span>
             <h2 class="cta-title">Manevi Yaşamınızı Mümin Pusulası ile <br /><span class="gold-gradient-text">Huzurla Yönetin</span></h2>
-            <p class="cta-desc">
-              Hemen Google Play Store üzerinden ücretsiz indirin; internet bağlantısına ihtiyaç duymadan ibadetlerinizi düzenleyin.
-            </p>
+            <p class="cta-desc">Google Play Store üzerinden veya doğrudan resmi APK dosyası ile cihazınıza yükleyin; internet bağlantısına ihtiyaç duymadan ibadetlerinizi düzenleyin.</p>
 
             <div class="cta-buttons-group">
-              <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-store btn-playstore" id="cta-playstore-btn">
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                  <path d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.61-.924V2.738a2.38 2.38 0 0 1 .61-.924zM15.207 13.414l2.793 2.793-12.82 7.398 10.027-10.191zm0-2.828L5.18 0.395 18 7.793l-2.793 2.793zM16.621 12l4.896-2.826a1.414 1.414 0 0 1 0 2.452L16.621 12z"/>
-                </svg>
-                <div class="btn-text-block">
-                  <small>Google Play'den</small>
-                  <strong>ÜCRETSİZ İNDİR</strong>
-                </div>
-              </a>
-
-              <a href="MuminPusulasi.apk" download="MuminPusulasi.apk" class="btn btn-outline" id="cta-apk-btn">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <a href="MuminPusulasi.apk" download="MuminPusulasi.apk" class="btn btn-store btn-apk-hero" id="cta-apk-btn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span>Doğrudan APK İndir</span>
+                <div class="btn-text-block">
+                  <small>Doğrudan İndir • 15.6 MB</small>
+                  <strong>APK İndir</strong>
+                </div>
+              </a>
+
+              <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-store btn-playstore" id="cta-playstore-btn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a2.38 2.38 0 0 1-.61-.924V2.738a2.38 2.38 0 0 1 .61-.924zM15.207 13.414l2.793 2.793-12.82 7.398 10.027-10.191zm0-2.828L5.18 0.395 18 7.793l-2.793 2.793zM16.621 12l4.896-2.826a1.414 1.414 0 0 1 0 2.452L16.621 12z"/>
+                </svg>
+                <div class="btn-text-block">
+                  <small>Resmi Mağaza • 4.9 ★</small>
+                  <strong>Google Play'den Yükle</strong>
+                </div>
               </a>
             </div>
           </div>
 
-          <!-- QR Code Card -->
           <div class="cta-qr-box">
             <div class="qr-frame">
-              <img src="images/qr_playstore.svg" alt="Google Play QR Kodu" class="qr-svg" width="130" height="130" />
+              <img src="images/qr_playstore.svg" alt="Google Play QR Kodu" width="130" height="130" />
             </div>
             <p class="qr-hint">Kameranızla okutarak hemen indirin</p>
           </div>
@@ -815,19 +901,18 @@
   </main>
 
   <!-- FOOTER -->
-  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-container">
       <div class="footer-col brand-col">
         <div class="footer-logo">
-          <img src="images/logo.png" alt="Mümin Pusulası" class="logo-img-sm" />
+          <img src="images/logo.png" alt="Mümin Pusulası" width="36" height="36" />
           <span class="footer-brand-title">Mümin Pusulası</span>
         </div>
         <p class="footer-about-text">
-          Hassas coğrafi koordinat ve astronomik güneş pozisyonu formülleriyle çalışan, pil dostu, internetsiz ve modern bağımsız İslami ibadet rehberi.
+          Hassas coğrafi koordinat ve astronomik formüllerle çalışan, pil dostu, 365 gün internetsiz ve modern İslami ibadet rehberi.
         </p>
         <div class="footer-badge">
-          <span>Versiyon 1.0.0 • Saf Kotlin Native</span>
+          <span>Saf Kotlin Native • Reklamsız & Gizlilik Odaklı</span>
         </div>
       </div>
 
@@ -835,38 +920,42 @@
         <h4 class="footer-heading">Hızlı Bağlantılar</h4>
         <ul class="footer-links">
           <li><a href="#hero">Ana Sayfa</a></li>
-          <li><a href="#features">Özellikler</a></li>
-          <li><a href="#live-demo">Canlı Vakit Tablosu</a></li>
-          <li><a href="#qibla-showcase">Kıble Pusulası</a></li>
-          <li><a href="#comparison">Neden Mümin Pusulası?</a></li>
+          <li><a href="#widgets-showcase">8 Canlı Masaüstü Widget'ı</a></li>
+          <li><a href="#features">Öne Çıkan Özellikler</a></li>
+          <li><a href="#geo-hub">81 İl Vakit & Kıble</a></li>
+          <li><a href="#screenshots">Ekran Görüntüleri</a></li>
           <li><a href="#faq">Sıkça Sorulan Sorular</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-heading">Yasal & Gizlilik</h4>
+        <h4 class="footer-heading">İndirme & Dosyalar</h4>
         <ul class="footer-links">
-          <li><a href="privacy.html">Gizlilik Politikası, Güvenlik ve Şartlar</a></li>
+          <li><a href="MuminPusulasi.apk" download="MuminPusulasi.apk">Doğrudan APK İndir (15.6 MB)</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer">Google Play Store Sayfası</a></li>
+          <li><a href="privacy.html">Gizlilik Politikası</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4 class="footer-heading">İletişim & Destek</h4>
-        <p class="footer-support-text">Soru, öneri ve geri bildirimleriniz için bize ulaşabilirsiniz:</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem;">Geri bildirim ve destek için:</p>
         <a href="mailto:destek@muminpusulasi.com" class="support-email-link">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
           <span>destek@muminpusulasi.com</span>
         </a>
+        <p style="margin-top: 0.8rem; font-size: 0.78rem; color: var(--text-dim);">
+          Geliştirici: <a href="https://keskindev.com" target="_blank" rel="noopener noreferrer" style="color: var(--gold-400);">keskindev.com</a>
+        </p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="container footer-bottom-container">
-        <p>© 2026 Mümin Pusulası. Tüm Hakları Saklıdır. Bağımsız bir mobil uygulama olup astronomik koordinat hesaplamaları sunar.</p>
-        <p class="footer-disclaimer">Gizliliğinize tam saygı duyar; verileriniz sunucularda depolanmaz.</p>
+      <div class="container">
+        <p>© 2026 Mümin Pusulası. Tüm Hakları Saklıdır. T.C. Diyanet İşleri Başkanlığı takvimi ve astronomik hesaplamalar içerir.</p>
       </div>
     </div>
   </footer>
@@ -879,20 +968,22 @@
         <button class="modal-close-btn" id="close-qr-btn" aria-label="Kapat">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="qr-modal-preview">
-          <img src="images/qr_playstore.svg" alt="Google Play QR Kodu" class="qr-svg" width="180" height="180" />
+        <div style="background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 1rem;">
+          <img src="images/qr_playstore.svg" alt="Google Play QR Kodu" width="180" height="180" />
         </div>
-        <p class="qr-modal-text">Telefonunuzun kamerasını QR koda tutarak Google Play sayfasına anında ulaşabilirsiniz.</p>
-        <div class="qr-modal-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow">
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Telefonunuzun kamerasını okutarak uygulamayı anında telefonunuza yükleyin.</p>
+        <div style="display: flex; gap: 0.8rem; justify-content: center;">
+          <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-store btn-playstore">
             Google Play'i Aç
+          </a>
+          <a href="MuminPusulasi.apk" download="MuminPusulasi.apk" class="btn btn-store btn-apk-hero">
+            APK İndir
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- JavaScript File -->
   <script src="script.js"></script>
 </body>
 </html>
