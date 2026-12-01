@@ -4,37 +4,46 @@
  * reflect real-time changes.
  */
 
-import { renderCityPrayerPage } from './seo-pages.js';
+import { renderCityPrayerPage, renderDynamicSitemapXml } from './seo-pages.js';
+import { getCityBySlug } from './prayer-engine.js';
 
 const SITE_ORIGIN = 'https://muminpusulasi.keskindev.com';
+const WORKERS_ORIGIN = 'https://website.mustafakeskin2290.workers.dev';
 
-async function internalFetch(path, env) {
+async function internalFetch(path, request, env) {
   const t0 = Date.now();
   try {
     if (path === '/namaz-vakitleri/istanbul') {
-      const html = renderCityPrayerPage('istanbul');
+      const city = getCityBySlug('istanbul');
+      const html = city ? renderCityPrayerPage(city) : '';
       if (html) {
         return { ok: true, status: 200, ms: Date.now() - t0, text: html };
       }
     }
 
-    if (env && env.ASSETS) {
-      const assetPath = path === '/' ? '/index.html' : path;
-      const res = await env.ASSETS.fetch(new Request(`${SITE_ORIGIN}${assetPath}`, { method: 'GET' }));
-      if (res.ok) {
-        const text = await res.text();
-        return { ok: true, status: res.status, ms: Date.now() - t0, text };
+    if (path === '/sitemap.xml') {
+      const xml = renderDynamicSitemapXml();
+      if (xml) {
+        return { ok: true, status: 200, ms: Date.now() - t0, text: xml };
       }
-      // Try with .html for clean routes like /privacy, /kullanim-sartlari
-      if (!assetPath.includes('.')) {
-        const htmlRes = await env.ASSETS.fetch(new Request(`${SITE_ORIGIN}${assetPath}.html`, { method: 'GET' }));
-        const text = await htmlRes.text();
-        return { ok: htmlRes.ok, status: htmlRes.status, ms: Date.now() - t0, text };
-      }
-      return { ok: false, status: res.status, ms: Date.now() - t0, text: '' };
     }
 
-    const res = await fetch(`${SITE_ORIGIN}${path}`, {
+    if (env && env.ASSETS) {
+      const baseOrigin = request && request.url ? request.url : WORKERS_ORIGIN;
+      const assetPath = path === '/' ? '/index.html' : path;
+      const candidates = assetPath.includes('.') ? [assetPath] : [assetPath, `${assetPath}.html`];
+
+      for (const p of candidates) {
+        const assetUrl = new URL(p, baseOrigin);
+        const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+        if (res.ok) {
+          const text = await res.text();
+          return { ok: true, status: res.status, ms: Date.now() - t0, text };
+        }
+      }
+    }
+
+    const res = await fetch(`${WORKERS_ORIGIN}${path}`, {
       method: 'GET',
       headers: { 'Cache-Control': 'no-cache', 'User-Agent': 'MuminPusulasi-SEO-Audit/1.0' },
     });
@@ -54,14 +63,14 @@ export async function handleAdminSeoGeo(request, env, headers, isRequestAuthoriz
   }
 
   const [home, robots, sitemap, llms, llmsFull, istanbul, privacy, terms] = await Promise.all([
-    internalFetch('/', env),
-    internalFetch('/robots.txt', env),
-    internalFetch('/sitemap.xml', env),
-    internalFetch('/llms.txt', env),
-    internalFetch('/llms-full.txt', env),
-    internalFetch('/namaz-vakitleri/istanbul', env),
-    internalFetch('/privacy', env),
-    internalFetch('/kullanim-sartlari', env),
+    internalFetch('/', request, env),
+    internalFetch('/robots.txt', request, env),
+    internalFetch('/sitemap.xml', request, env),
+    internalFetch('/llms.txt', request, env),
+    internalFetch('/llms-full.txt', request, env),
+    internalFetch('/namaz-vakitleri/istanbul', request, env),
+    internalFetch('/privacy', request, env),
+    internalFetch('/kullanim-sartlari', request, env),
   ]);
 
   const html = home.text || '';
