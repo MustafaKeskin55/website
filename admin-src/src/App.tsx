@@ -252,6 +252,8 @@ export const App: React.FC = () => {
             config={config}
             wallpapers={activeWallpapers}
             onNavigate={setActiveTab}
+            token={token}
+            apiUrl={getApiEndpoint(config.serverApiUrl)}
           />
         )}
 

@@ -107,8 +107,36 @@ async function summary(env, headers) {
   const startToday = nowTr - (nowTr % 86400) - TR_OFFSET_SEC;
   const start7 = startToday - 6 * 86400;
   const start30 = startToday - 29 * 86400;
+  const start84 = startToday - 83 * 86400; // 12 weeks
+  const start365 = startToday - 364 * 86400;
+  const live5mCut = now - 300;
+  const live15mCut = now - 900;
 
-  const [totals, daily, langs, countries] = await env.DB.batch([
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS funnel_events (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       install_id TEXT NOT NULL,
+       event TEXT NOT NULL,
+       screen TEXT,
+       meta TEXT,
+       app_version TEXT,
+       is_logged_in INTEGER DEFAULT 0,
+       created_at INTEGER NOT NULL
+     )`
+  ).run();
+
+  const [
+    totals,
+    dailyNew,
+    dailyActiveMembers,
+    monthlyMembers,
+    langs,
+    countries,
+    versions,
+    funnelTotals,
+    funnelDaily,
+    funnelMonthly
+  ] = await env.DB.batch([
     env.DB.prepare(
       `SELECT
          COUNT(*) AS total,
@@ -116,38 +144,137 @@ async function summary(env, headers) {
          SUM(CASE WHEN created_at >= ?2 THEN 1 ELSE 0 END) AS last7,
          SUM(CASE WHEN created_at >= ?3 THEN 1 ELSE 0 END) AS last30,
          SUM(CASE WHEN last_login_at >= ?1 THEN 1 ELSE 0 END) AS activeToday,
+         SUM(CASE WHEN last_login_at >= ?2 THEN 1 ELSE 0 END) AS active7,
+         SUM(CASE WHEN last_login_at >= ?3 THEN 1 ELSE 0 END) AS active30,
+         SUM(CASE WHEN last_login_at >= ?4 THEN 1 ELSE 0 END) AS liveMembers5m,
+         SUM(CASE WHEN last_login_at >= ?5 THEN 1 ELSE 0 END) AS liveMembers15m,
          SUM(CASE WHEN welcome_status != 'sent' THEN 1 ELSE 0 END) AS welcomePending
        FROM members`
-    ).bind(startToday, start7, start30),
+    ).bind(startToday, start7, start30, live5mCut, live15mCut),
     env.DB.prepare(
       `SELECT date(created_at + ?2, 'unixepoch') AS d, COUNT(*) AS c
        FROM members WHERE created_at >= ?1 GROUP BY d`
+    ).bind(start84, TR_OFFSET_SEC),
+    env.DB.prepare(
+      `SELECT date(last_login_at + ?2, 'unixepoch') AS d, COUNT(*) AS c
+       FROM members WHERE last_login_at >= ?1 GROUP BY d`
     ).bind(start30, TR_OFFSET_SEC),
+    env.DB.prepare(
+      `SELECT strftime('%Y-%m', created_at + ?2, 'unixepoch') AS m, COUNT(*) AS c
+       FROM members WHERE created_at >= ?1 GROUP BY m ORDER BY m ASC`
+    ).bind(start365, TR_OFFSET_SEC),
     env.DB.prepare('SELECT language AS k, COUNT(*) AS c FROM members GROUP BY language ORDER BY c DESC LIMIT 8'),
     env.DB.prepare(
       'SELECT country AS k, COUNT(*) AS c FROM members WHERE country IS NOT NULL GROUP BY country ORDER BY c DESC LIMIT 8'
-    )
+    ),
+    env.DB.prepare(
+      'SELECT app_version AS k, COUNT(*) AS c FROM members WHERE app_version IS NOT NULL AND app_version != "" GROUP BY app_version ORDER BY c DESC LIMIT 6'
+    ),
+    env.DB.prepare(
+      `SELECT
+         COUNT(DISTINCT install_id) AS installsTotal,
+         COUNT(DISTINCT CASE WHEN created_at >= ?1 THEN install_id END) AS dau,
+         COUNT(DISTINCT CASE WHEN created_at >= ?2 THEN install_id END) AS wau,
+         COUNT(DISTINCT CASE WHEN created_at >= ?3 THEN install_id END) AS mau,
+         COUNT(DISTINCT CASE WHEN created_at >= ?4 THEN install_id END) AS live5m,
+         COUNT(DISTINCT CASE WHEN created_at >= ?5 THEN install_id END) AS live15m
+       FROM funnel_events`
+    ).bind(startToday, start7, start30, live5mCut, live15mCut),
+    env.DB.prepare(
+      `SELECT
+         date(created_at + ?2, 'unixepoch') AS d,
+         COUNT(DISTINCT install_id) AS activeDevices,
+         SUM(CASE WHEN event = 'app_launch' THEN 1 ELSE 0 END) AS launches
+       FROM funnel_events WHERE created_at >= ?1 GROUP BY d`
+    ).bind(start84, TR_OFFSET_SEC),
+    env.DB.prepare(
+      `SELECT
+         strftime('%Y-%m', created_at + ?2, 'unixepoch') AS m,
+         COUNT(DISTINCT install_id) AS activeDevices
+       FROM funnel_events WHERE created_at >= ?1 GROUP BY m ORDER BY m ASC`
+    ).bind(start365, TR_OFFSET_SEC)
   ]);
 
   const t = (totals.results && totals.results[0]) || {};
-  const byDay = new Map((daily.results || []).map((r) => [r.d, r.c]));
-  const series = [];
+  const ft = (funnelTotals.results && funnelTotals.results[0]) || {};
+
+  const newByDay = new Map((dailyNew.results || []).map((r) => [r.d, r.c]));
+  const activeMemByDay = new Map((dailyActiveMembers.results || []).map((r) => [r.d, r.c]));
+  const funnelByDay = new Map((funnelDaily.results || []).map((r) => [r.d, r]));
+
+  const daily = [];
   for (let i = 0; i < 30; i++) {
     const d = new Date((start30 + i * 86400 + TR_OFFSET_SEC) * 1000).toISOString().slice(0, 10);
-    series.push({ date: d, count: byDay.get(d) || 0 });
+    const fRow = funnelByDay.get(d);
+    daily.push({
+      date: d,
+      count: newByDay.get(d) || 0,
+      newMembers: newByDay.get(d) || 0,
+      activeMembers: activeMemByDay.get(d) || 0,
+      activeDevices: (fRow && fRow.activeDevices) || 0,
+      launches: (fRow && fRow.launches) || 0
+    });
+  }
+
+  // 12 haftalık seri (son 84 gün, 7'şer günlük dilimler)
+  const weekly = [];
+  for (let w = 0; w < 12; w++) {
+    let wNew = 0;
+    let wDevices = 0;
+    const wStartSec = start84 + w * 7 * 86400;
+    const startLabel = new Date((wStartSec + TR_OFFSET_SEC) * 1000).toISOString().slice(5, 10);
+    for (let dIdx = 0; dIdx < 7; dIdx++) {
+      const d = new Date((wStartSec + dIdx * 86400 + TR_OFFSET_SEC) * 1000).toISOString().slice(0, 10);
+      wNew += newByDay.get(d) || 0;
+      const fRow = funnelByDay.get(d);
+      wDevices += (fRow && fRow.activeDevices) || 0;
+    }
+    weekly.push({
+      label: startLabel,
+      newMembers: wNew,
+      activeDevices: wDevices
+    });
+  }
+
+  // Son 12 aylık seri
+  const mNewMap = new Map((monthlyMembers.results || []).map((r) => [r.m, r.c]));
+  const mDevMap = new Map((funnelMonthly.results || []).map((r) => [r.m, r.activeDevices]));
+  const monthly = [];
+  const nowDate = new Date((now + TR_OFFSET_SEC) * 1000);
+  const trMonths = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  for (let i = 11; i >= 0; i--) {
+    const dt = new Date(Date.UTC(nowDate.getUTCFullYear(), nowDate.getUTCMonth() - i, 1));
+    const ym = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}`;
+    monthly.push({
+      month: ym,
+      label: `${trMonths[dt.getUTCMonth()]} ${String(dt.getUTCFullYear()).slice(-2)}`,
+      newMembers: mNewMap.get(ym) || 0,
+      activeDevices: mDevMap.get(ym) || 0
+    });
   }
 
   return json(
     {
       total: t.total || 0,
+      installsTotal: ft.installsTotal || 0,
       today: t.today || 0,
       last7: t.last7 || 0,
       last30: t.last30 || 0,
       activeToday: t.activeToday || 0,
+      active7: t.active7 || 0,
+      active30: t.active30 || 0,
+      dau: Math.max(ft.dau || 0, t.activeToday || 0),
+      wau: Math.max(ft.wau || 0, t.active7 || 0),
+      mau: Math.max(ft.mau || 0, t.active30 || 0),
+      liveNow: Math.max(ft.live5m || 0, t.liveMembers5m || 0),
+      live15m: Math.max(ft.live15m || 0, t.liveMembers15m || 0),
       welcomePending: t.welcomePending || 0,
-      daily: series,
+      daily,
+      weekly,
+      monthly,
       languages: langs.results || [],
-      countries: countries.results || []
+      countries: countries.results || [],
+      appVersions: versions.results || []
     },
     200,
     headers

@@ -6,6 +6,8 @@ interface OverviewTabProps {
   config: AppConfig;
   wallpapers: Wallpaper[];
   onNavigate: (tab: TabKey) => void;
+  token?: string;
+  apiUrl?: string;
 }
 
 interface ServiceCheck {
@@ -18,8 +20,9 @@ interface ServiceCheck {
   detail?: string;
 }
 
-export const OverviewTab: React.FC<OverviewTabProps> = ({ config, wallpapers, onNavigate }) => {
+export const OverviewTab: React.FC<OverviewTabProps> = ({ config, wallpapers, onNavigate, token, apiUrl }) => {
   const [isChecking, setIsChecking] = useState<boolean>(false);
+  const [userSummary, setUserSummary] = useState<any>(null);
   const [lastCheckTime, setLastCheckTime] = useState<string>(() => new Date().toLocaleTimeString('tr-TR'));
   const [services, setServices] = useState<ServiceCheck[]>([
     { name: "Namaz Vakitleri API", url: config.prayerApiUrl || 'https://api.aladhan.com/', status: 'checking' },
@@ -148,6 +151,19 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ config, wallpapers, on
     runDiagnostics();
   }, [config.prayerApiUrl, config.quranApiUrl, config.serverApiUrl]);
 
+  useEffect(() => {
+    if (!token) return;
+    const baseUrl = (apiUrl || 'https://muminpusulasi.keskindev.com/api/config').replace('/api/config', '');
+    fetch(`${baseUrl}/api/admin/members/summary`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) setUserSummary(d);
+      })
+      .catch(() => {});
+  }, [token, apiUrl]);
+
   const okCount = services.filter((s) => s.status === 'ok').length;
   const avgPing = Math.round(
     services.reduce((acc, s) => acc + (s.duration || 0), 0) / (services.length || 1)
@@ -155,6 +171,37 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ config, wallpapers, on
 
   return (
     <div>
+      {userSummary && (
+        <div className="stats-grid" style={{ marginBottom: '18px' }}>
+          <div className="stat-card" onClick={() => onNavigate('members')} style={{ cursor: 'pointer', borderColor: 'rgba(16,185,129,0.45)' }}>
+            <div className="stat-title">
+              <span>Anlık Aktif (5 dk)</span>
+              <Activity size={18} color="#10B981" />
+            </div>
+            <div className="stat-value" style={{ color: '#34D399' }}>{userSummary.liveNow ?? 0}</div>
+            <div className="stat-subtitle">Son 15 dk: {userSummary.live15m ?? 0} cihaz</div>
+          </div>
+
+          <div className="stat-card" onClick={() => onNavigate('members')} style={{ cursor: 'pointer' }}>
+            <div className="stat-title">
+              <span>Bugün Giriş (DAU)</span>
+              <Users size={18} color="#60A5FA" />
+            </div>
+            <div className="stat-value" style={{ color: '#60A5FA' }}>{userSummary.dau ?? userSummary.activeToday ?? 0}</div>
+            <div className="stat-subtitle">Haftalık: {userSummary.wau ?? 0} • Aylık: {userSummary.mau ?? 0}</div>
+          </div>
+
+          <div className="stat-card" onClick={() => onNavigate('members')} style={{ cursor: 'pointer' }}>
+            <div className="stat-title">
+              <span>Toplam Kayıtlı Üye</span>
+              <Users size={18} color="#D4AF37" />
+            </div>
+            <div className="stat-value" style={{ color: '#F5D77F' }}>{userSummary.total || 0}</div>
+            <div className="stat-subtitle">Toplam cihaz: {userSummary.installsTotal || 0}</div>
+          </div>
+        </div>
+      )}
+
       {/* Canlı İstatistikler */}
       <div className="stats-grid">
         <div className="stat-card" onClick={() => onNavigate('wallpapers')} style={{ cursor: 'pointer' }}>
