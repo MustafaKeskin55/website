@@ -7,6 +7,7 @@ import { getCityBySlug } from './prayer-engine.js';
 import { renderNamazVakitleriHub, renderCityPrayerPage, renderDynamicSitemapXml } from './seo-pages.js';
 import { handlePlayStats } from './play-store.js';
 import { handleQuranProxy } from './quran.js';
+import { handleAdminSeoGeo } from './seo-audit.js';
 
 let memoryConfig = null;
 
@@ -155,6 +156,10 @@ export default {
 
     if (url.pathname === '/api/admin/funnel') {
       return handleAdminFunnel(request, url, env, headers, isRequestAuthorized);
+    }
+
+    if (url.pathname === '/api/admin/seo-geo') {
+      return handleAdminSeoGeo(request, env, headers, isRequestAuthorized);
     }
 
     if (url.pathname === '/api/analytics/event') {

@@ -97,26 +97,24 @@ export const App: React.FC = () => {
     }
   }, [user]);
 
-  // Aktif Duvar Kağıtları Listesi
+  // Aktif Duvar Kağıtları Listesi (id bazlı tekilleştirilmiş)
   const activeWallpapers = useMemo(() => {
     const deletedSet = new Set(config.deletedWallpaperIds || []);
-    const list: Wallpaper[] = [];
+    const byId = new Map<string, Wallpaper>();
 
-    // 1. Varsayılanlar
     DEFAULT_WALLPAPERS.forEach((item) => {
       if (!deletedSet.has(item.id) && !deletedSet.has(item.fileName || '')) {
-        list.push(item);
+        byId.set(item.id, item);
       }
     });
 
-    // 2. Özel yüklenenler
     (config.customWallpapers || []).forEach((custom) => {
-      if (!deletedSet.has(custom.id)) {
-        list.push(custom);
+      if (!deletedSet.has(custom.id) && !deletedSet.has(custom.fileName || '')) {
+        byId.set(custom.id, custom);
       }
     });
 
-    return list;
+    return Array.from(byId.values());
   }, [config.deletedWallpaperIds, config.customWallpapers]);
 
   // Ayarları Kaydet
