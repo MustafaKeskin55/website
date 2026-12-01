@@ -72,8 +72,8 @@ export function PrivacyPage() {
             Gizlilik Politikası ve Veri Güvenliği
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#A5B8AE] sm:text-base">
-            Bu politika, Mümin Pusulası mobil uygulamasının ("Uygulama") hangi bilgileri topladığını, bunları neden ve nasıl
-            kullandığını, nasıl koruduğunu ve bu bilgiler üzerindeki haklarınızı açıklar.
+            Mümin Pusulası (keskindev.com) olarak kullanıcılarımızın gizliliğine önem veriyoruz. Bu politika, Uygulamanın hangi
+            bilgileri topladığını, bunları neden ve nasıl kullandığını, nasıl koruduğunu ve haklarınızı açıklar.
           </p>
           <p className="mt-3 text-xs font-semibold text-[#E5C158]">
             Yürürlük ve son güncelleme tarihi: {PRIVACY_EFFECTIVE_DATE}
@@ -89,14 +89,14 @@ export function PrivacyPage() {
               <span>Temel İlke</span>
             </div>
             <p className="text-sm leading-relaxed text-white">
-              Yalnızca hizmeti sunmak için gereken en az veriyi topluyoruz. Konumunuz, kaza çeteleniz ve zikir sayaçlarınız
-              yalnızca kendi cihazınızda saklanır. Verilerinizi satmayız ve reklam profili oluşturmak için kullanmayız.
+              Yalnızca hizmeti sunmak için gereken en az veri toplanır. Konumunuz, kaza çeteleniz ve zikir sayaçlarınız yalnızca
+              kendi cihazınızda saklanır. Verileriniz satılmaz ve reklam profili oluşturmak için kullanılmaz.
             </p>
           </div>
 
           <Section title="1. Kapsam ve Quran Foundation API Kullanımı">
             <p>
-              Mümin Pusulası, Mustafa Keskin (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır ("biz").
+              Mümin Pusulası, Mümin Pusulası Ekibi (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır ("biz").
               Uygulama; Kuran-ı Kerim metni, mealler ve tilavet (ses) kayıtları için <strong className="text-white">Quran
               Foundation API’lerini</strong> kullanır. Bu içerikler Quran Foundation’ın{' '}
               <Ext href="https://quran.com">Quran.com</Ext> ve <Ext href="https://quranreflect.com">QuranReflect</Ext>{' '}
@@ -115,7 +115,7 @@ export function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="2. Topladığımız Bilgiler ve Amaçları">
+          <Section title="2. Toplanan Bilgiler ve Amaçları">
             <div className="overflow-x-auto rounded-xl border border-white/[0.08]">
               <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
                 <thead className="bg-[#12241C] text-white">
@@ -137,12 +137,12 @@ export function PrivacyPage() {
               </table>
             </div>
             <p>
-              Hukuki dayanak: Hesap bilgileri sözleşmenin ifası (hizmetin sunulması); teknik ve anonim kullanım verileri meşru
-              menfaatimiz (hizmetin güvenliği ve iyileştirilmesi); reklam verileri ise cihazınızdaki tercihlere ve ilgili mevzuata
-              (KVKK, GDPR) uygun olarak işlenir.
+              Hukuki dayanak: Hesap bilgileri sözleşmenin ifası (hizmetin sunulması); teknik ve anonim kullanım verileri hizmetin
+              güvenliği ve iyileştirilmesi kapsamındaki meşru menfaat; reklam verileri ise cihazınızdaki tercihlere ve ilgili
+              mevzuata (KVKK, GDPR) uygun olarak işlenir.
             </p>
 
-            <Sub>Yasak kullanımlar, taahhütlerimiz</Sub>
+            <Sub>Yasak kullanımlar ve taahhütler</Sub>
             <ul className="list-disc space-y-1.5 pl-5">
               <li>Hiçbir kullanıcı verisi reklam profili oluşturmak için kullanılmaz.</li>
               <li>
@@ -160,9 +160,9 @@ export function PrivacyPage() {
             <p>
               Dini inanca ilişkin veriler KVKK ve GDPR başta olmak üzere birçok mevzuatta "özel nitelikli / hassas kişisel veri"
               sayılır ve daha güçlü korumaya tabidir. Kaza namazı çetelesi, zikir sayaçları gibi ibadetle ilgili kayıtlarınız
-              yalnızca cihazınızda tutulur ve sunucularımızda toplanmaz. İleride bu tür bir veriyi sunucuda işlememiz gerekirse,
+              yalnızca cihazınızda tutulur ve sunucularımıza aktarılmaz. İleride bu tür bir veriyi sunucuda işlememiz gerekirse,
               kullanım şartlarından ayrı olarak, işaretlenmemiş bir onay kutusu gibi açık ve belirli bir eyleminizle alınan açık
-              rızanız olmadan bunu yapmayacağız.
+              rızanız olmadan işlemeyeceğiz.
             </p>
           </Section>
 
@@ -200,10 +200,10 @@ export function PrivacyPage() {
               </li>
             </ul>
             <p>
-              Bu hizmet sağlayıcıların her biriyle, verilerinizi korumalarını zorunlu kılan bağlayıcı veri işleme sözleşmeleri
-              (DPA) kapsamında çalışıyoruz. Üçüncü tarafların İslami içerik ilkelerine saygı göstermesi gerekir; Kuran ve Kuran
-              metninin kötüye kullanılması, değiştirilmesi veya yanlış temsil edilmesi yasaktır. Verilerinizi yasal zorunluluk
-              olmadıkça başka hiçbir üçüncü kişiyle paylaşmayız.
+              Bu hizmet sağlayıcıların her biriyle, verilerinizi korumalarını zorunlu kılan veri işleme şartları (DPA)
+              kapsamında çalışılmaktadır. Üçüncü tarafların İslami içerik ilkelerine saygı göstermesi gerekir; Kuran ve Kuran
+              metninin kötüye kullanılması, değiştirilmesi veya yanlış temsil edilmesi yasaktır. Verileriniz yasal zorunluluk
+              olmadıkça başka hiçbir üçüncü kişiyle paylaşılmaz.
             </p>
           </Section>
 
@@ -211,9 +211,9 @@ export function PrivacyPage() {
             <ul className="list-disc space-y-1.5 pl-5">
               <li>Uygulama ile sunucularımız arasındaki tüm iletişim TLS 1.2+ ile şifrelenir.</li>
               <li>Sunucudaki veriler, barındırma sağlayıcımızın altyapısında bekleme hâlinde şifrelenmiş olarak saklanır (encryption-at-rest).</li>
-              <li>Verilere erişim, en az yetki ilkesine göre yalnızca yetkili geliştirici hesabıyla sınırlıdır.</li>
-              <li>API anahtarları ve gizli anahtarlar uygulamanın içine gömülmez, yalnızca sunucuda saklanır ve en az 90 günde bir yenilenir.</li>
-              <li>Bir güvenlik ihlali veya yetkisiz erişim tespit edildiğinde 24 saatten kısa sürede müdahale eder; Quran Foundation verileriyle ilgiliyse Quran Foundation’a 24 saat içinde bildiririz.</li>
+              <li>Verilere erişim, en az yetki ilkesine göre yalnızca yetkili ekibimizle sınırlıdır.</li>
+              <li>API anahtarları ve gizli anahtarlar uygulamanın içine gömülmez, yalnızca sunucuda saklanır; yılda en az bir kez ve herhangi bir sızıntı şüphesinde yenilenir.</li>
+              <li>Bir güvenlik ihlali veya yetkisiz erişim öğrenildiği andan itibaren 24 saat içinde müdahale ve bildirim süreci başlatılır; durum Quran Foundation verileriyle ilgiliyse Quran Foundation’a 24 saat içinde bildirilir.</li>
             </ul>
             <p>
               Bu uygulama, Quran Foundation geliştirici politikalarındaki Güvenlik Kuralı 6.9 (Security Rule 6.9) gerekliliklerine
@@ -262,7 +262,8 @@ export function PrivacyPage() {
             <p>
               Uygulamanın hesap özellikleri 13 yaşın altındaki çocuklara yönelik değildir. 13 yaşından küçük olduğu tespit edilen
               kullanıcıların kaydı engellenir ve bu kullanıcılara ait veriler silinir. Ebeveynlerin, çocuklarının uygulamayı
-              kullanımını gözetmelerini öneririz; çocuğunuzun bize veri verdiğini düşünüyorsanız bizimle iletişime geçin.
+              kullanımını gözetmeleri önerilir; çocuğunuzun veri paylaştığını düşünüyorsanız aşağıdaki e-posta adresinden
+              iletişime geçebilirsiniz.
             </p>
           </Section>
 
@@ -270,8 +271,8 @@ export function PrivacyPage() {
             <p>
               Hizmet sağlayıcılarımız (Cloudflare, Google, Resend) verileri bulunduğunuz ülke dışındaki sunucularda işleyebilir.
               Bu aktarımlar için AB Standart Sözleşme Maddeleri (SCC) veya eşdeğer yasal güvenceler kullanılır ve veriler GDPR
-              standartlarında korunur. Kullanıcılarımızın bulunduğu ülkelerdeki veri koruma ve aktarım mevzuatına (Türkiye’de
-              KVKK m. 9 dahil) uymak bizim sorumluluğumuzdadır.
+              standartlarında korunur. Kullanıcılarımızın bulunduğu ülkelerdeki veri koruma ve aktarım mevzuatına (Türkiye’de KVKK
+              m. 9 dahil) uymak bizim sorumluluğumuzdadır.
             </p>
           </Section>
 
@@ -288,16 +289,16 @@ export function PrivacyPage() {
 
           <Section title="11. Politika Değişiklikleri">
             <p>
-              Bu politikayı zaman zaman güncelleyebiliriz. Önemli değişiklikleri uygulama içi bildirim veya banner ile ve
-              gerektiğinde e-posta ile duyururuz. Her güncellemede sayfanın üstündeki yürürlük tarihi yenilenir.
+              Bu politika zaman zaman güncellenebilir. Önemli değişiklikler uygulama içi bildirim veya banner ile ve
+              gerektiğinde e-posta ile duyurulur. Her güncellemede sayfanın üstündeki yürürlük tarihi yenilenir.
             </p>
           </Section>
 
           <section className="rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 sm:p-6">
             <h2 className="text-lg font-bold text-white">12. İletişim</h2>
             <p className="mt-2 text-sm text-[#A5B8AE]">
-              Gizlilikle ilgili soru ve talepleriniz için bize e-posta gönderebilirsiniz. Tüm başvurulara en geç 30 gün içinde
-              yanıt veririz. Veri sorumlusu: Mustafa Keskin (keskindev.com).
+              Gizlilikle ilgili soru ve talepleriniz için ekibimize e-posta gönderebilirsiniz. Tüm başvurulara en geç 30 gün
+              içinde yanıt veririz. Veri sorumlusu: Mümin Pusulası Ekibi (keskindev.com).
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

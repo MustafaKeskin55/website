@@ -5638,7 +5638,7 @@ function PrivacyPage() {
 					}),
 					/* @__PURE__ */ jsx("p", {
 						className: "mt-3 max-w-3xl text-sm leading-relaxed text-[#A5B8AE] sm:text-base",
-						children: "Bu politika, Mümin Pusulası mobil uygulamasının (\"Uygulama\") hangi bilgileri topladığını, bunları neden ve nasıl kullandığını, nasıl koruduğunu ve bu bilgiler üzerindeki haklarınızı açıklar."
+						children: "Mümin Pusulası (keskindev.com) olarak kullanıcılarımızın gizliliğine önem veriyoruz. Bu politika, Uygulamanın hangi bilgileri topladığını, bunları neden ve nasıl kullandığını, nasıl koruduğunu ve haklarınızı açıklar."
 					}),
 					/* @__PURE__ */ jsxs("p", {
 						className: "mt-3 text-xs font-semibold text-[#E5C158]",
@@ -5658,14 +5658,14 @@ function PrivacyPage() {
 							children: [/* @__PURE__ */ jsx(ShieldCheck, { className: "h-4 w-4" }), /* @__PURE__ */ jsx("span", { children: "Temel İlke" })]
 						}), /* @__PURE__ */ jsx("p", {
 							className: "text-sm leading-relaxed text-white",
-							children: "Yalnızca hizmeti sunmak için gereken en az veriyi topluyoruz. Konumunuz, kaza çeteleniz ve zikir sayaçlarınız yalnızca kendi cihazınızda saklanır. Verilerinizi satmayız ve reklam profili oluşturmak için kullanmayız."
+							children: "Yalnızca hizmeti sunmak için gereken en az veri toplanır. Konumunuz, kaza çeteleniz ve zikir sayaçlarınız yalnızca kendi cihazınızda saklanır. Verileriniz satılmaz ve reklam profili oluşturmak için kullanılmaz."
 						})]
 					}),
 					/* @__PURE__ */ jsxs(Section$1, {
 						title: "1. Kapsam ve Quran Foundation API Kullanımı",
 						children: [
 							/* @__PURE__ */ jsxs("p", { children: [
-								"Mümin Pusulası, Mustafa Keskin (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır (\"biz\"). Uygulama; Kuran-ı Kerim metni, mealler ve tilavet (ses) kayıtları için ",
+								"Mümin Pusulası, Mümin Pusulası Ekibi (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır (\"biz\"). Uygulama; Kuran-ı Kerim metni, mealler ve tilavet (ses) kayıtları için ",
 								/* @__PURE__ */ jsx("strong", {
 									className: "text-white",
 									children: "Quran Foundation API’lerini"
@@ -5689,7 +5689,7 @@ function PrivacyPage() {
 						]
 					}),
 					/* @__PURE__ */ jsxs(Section$1, {
-						title: "2. Topladığımız Bilgiler ve Amaçları",
+						title: "2. Toplanan Bilgiler ve Amaçları",
 						children: [
 							/* @__PURE__ */ jsx("div", {
 								className: "overflow-x-auto rounded-xl border border-white/[0.08]",
@@ -5730,8 +5730,8 @@ function PrivacyPage() {
 									}, type)) })]
 								})
 							}),
-							/* @__PURE__ */ jsx("p", { children: "Hukuki dayanak: Hesap bilgileri sözleşmenin ifası (hizmetin sunulması); teknik ve anonim kullanım verileri meşru menfaatimiz (hizmetin güvenliği ve iyileştirilmesi); reklam verileri ise cihazınızdaki tercihlere ve ilgili mevzuata (KVKK, GDPR) uygun olarak işlenir." }),
-							/* @__PURE__ */ jsx(Sub, { children: "Yasak kullanımlar, taahhütlerimiz" }),
+							/* @__PURE__ */ jsx("p", { children: "Hukuki dayanak: Hesap bilgileri sözleşmenin ifası (hizmetin sunulması); teknik ve anonim kullanım verileri hizmetin güvenliği ve iyileştirilmesi kapsamındaki meşru menfaat; reklam verileri ise cihazınızdaki tercihlere ve ilgili mevzuata (KVKK, GDPR) uygun olarak işlenir." }),
+							/* @__PURE__ */ jsx(Sub, { children: "Yasak kullanımlar ve taahhütler" }),
 							/* @__PURE__ */ jsxs("ul", {
 								className: "list-disc space-y-1.5 pl-5",
 								children: [
@@ -5741,7 +5741,7 @@ function PrivacyPage() {
 								]
 							}),
 							/* @__PURE__ */ jsx(Sub, { children: "Hassas veriler (dini inanca ilişkin bilgiler)" }),
-							/* @__PURE__ */ jsx("p", { children: "Dini inanca ilişkin veriler KVKK ve GDPR başta olmak üzere birçok mevzuatta \"özel nitelikli / hassas kişisel veri\" sayılır ve daha güçlü korumaya tabidir. Kaza namazı çetelesi, zikir sayaçları gibi ibadetle ilgili kayıtlarınız yalnızca cihazınızda tutulur ve sunucularımızda toplanmaz. İleride bu tür bir veriyi sunucuda işlememiz gerekirse, kullanım şartlarından ayrı olarak, işaretlenmemiş bir onay kutusu gibi açık ve belirli bir eyleminizle alınan açık rızanız olmadan bunu yapmayacağız." })
+							/* @__PURE__ */ jsx("p", { children: "Dini inanca ilişkin veriler KVKK ve GDPR başta olmak üzere birçok mevzuatta \"özel nitelikli / hassas kişisel veri\" sayılır ve daha güçlü korumaya tabidir. Kaza namazı çetelesi, zikir sayaçları gibi ibadetle ilgili kayıtlarınız yalnızca cihazınızda tutulur ve sunucularımıza aktarılmaz. İleride bu tür bir veriyi sunucuda işlememiz gerekirse, kullanım şartlarından ayrı olarak, işaretlenmemiş bir onay kutusu gibi açık ve belirli bir eyleminizle alınan açık rızanız olmadan işlemeyeceğiz." })
 						]
 					}),
 					/* @__PURE__ */ jsxs(Section$1, {
@@ -5833,7 +5833,7 @@ function PrivacyPage() {
 									] })
 								]
 							}),
-							/* @__PURE__ */ jsx("p", { children: "Bu hizmet sağlayıcıların her biriyle, verilerinizi korumalarını zorunlu kılan bağlayıcı veri işleme sözleşmeleri (DPA) kapsamında çalışıyoruz. Üçüncü tarafların İslami içerik ilkelerine saygı göstermesi gerekir; Kuran ve Kuran metninin kötüye kullanılması, değiştirilmesi veya yanlış temsil edilmesi yasaktır. Verilerinizi yasal zorunluluk olmadıkça başka hiçbir üçüncü kişiyle paylaşmayız." })
+							/* @__PURE__ */ jsx("p", { children: "Bu hizmet sağlayıcıların her biriyle, verilerinizi korumalarını zorunlu kılan veri işleme şartları (DPA) kapsamında çalışılmaktadır. Üçüncü tarafların İslami içerik ilkelerine saygı göstermesi gerekir; Kuran ve Kuran metninin kötüye kullanılması, değiştirilmesi veya yanlış temsil edilmesi yasaktır. Verileriniz yasal zorunluluk olmadıkça başka hiçbir üçüncü kişiyle paylaşılmaz." })
 						]
 					}),
 					/* @__PURE__ */ jsxs(Section$1, {
@@ -5843,9 +5843,9 @@ function PrivacyPage() {
 							children: [
 								/* @__PURE__ */ jsx("li", { children: "Uygulama ile sunucularımız arasındaki tüm iletişim TLS 1.2+ ile şifrelenir." }),
 								/* @__PURE__ */ jsx("li", { children: "Sunucudaki veriler, barındırma sağlayıcımızın altyapısında bekleme hâlinde şifrelenmiş olarak saklanır (encryption-at-rest)." }),
-								/* @__PURE__ */ jsx("li", { children: "Verilere erişim, en az yetki ilkesine göre yalnızca yetkili geliştirici hesabıyla sınırlıdır." }),
-								/* @__PURE__ */ jsx("li", { children: "API anahtarları ve gizli anahtarlar uygulamanın içine gömülmez, yalnızca sunucuda saklanır ve en az 90 günde bir yenilenir." }),
-								/* @__PURE__ */ jsx("li", { children: "Bir güvenlik ihlali veya yetkisiz erişim tespit edildiğinde 24 saatten kısa sürede müdahale eder; Quran Foundation verileriyle ilgiliyse Quran Foundation’a 24 saat içinde bildiririz." })
+								/* @__PURE__ */ jsx("li", { children: "Verilere erişim, en az yetki ilkesine göre yalnızca yetkili ekibimizle sınırlıdır." }),
+								/* @__PURE__ */ jsx("li", { children: "API anahtarları ve gizli anahtarlar uygulamanın içine gömülmez, yalnızca sunucuda saklanır; yılda en az bir kez ve herhangi bir sızıntı şüphesinde yenilenir." }),
+								/* @__PURE__ */ jsx("li", { children: "Bir güvenlik ihlali veya yetkisiz erişim öğrenildiği andan itibaren 24 saat içinde müdahale ve bildirim süreci başlatılır; durum Quran Foundation verileriyle ilgiliyse Quran Foundation’a 24 saat içinde bildirilir." })
 							]
 						}), /* @__PURE__ */ jsx("p", { children: "Bu uygulama, Quran Foundation geliştirici politikalarındaki Güvenlik Kuralı 6.9 (Security Rule 6.9) gerekliliklerine uyar." })]
 					}),
@@ -5907,7 +5907,7 @@ function PrivacyPage() {
 					}),
 					/* @__PURE__ */ jsx(Section$1, {
 						title: "8. Çocukların Gizliliği",
-						children: /* @__PURE__ */ jsx("p", { children: "Uygulamanın hesap özellikleri 13 yaşın altındaki çocuklara yönelik değildir. 13 yaşından küçük olduğu tespit edilen kullanıcıların kaydı engellenir ve bu kullanıcılara ait veriler silinir. Ebeveynlerin, çocuklarının uygulamayı kullanımını gözetmelerini öneririz; çocuğunuzun bize veri verdiğini düşünüyorsanız bizimle iletişime geçin." })
+						children: /* @__PURE__ */ jsx("p", { children: "Uygulamanın hesap özellikleri 13 yaşın altındaki çocuklara yönelik değildir. 13 yaşından küçük olduğu tespit edilen kullanıcıların kaydı engellenir ve bu kullanıcılara ait veriler silinir. Ebeveynlerin, çocuklarının uygulamayı kullanımını gözetmeleri önerilir; çocuğunuzun veri paylaştığını düşünüyorsanız aşağıdaki e-posta adresinden iletişime geçebilirsiniz." })
 					}),
 					/* @__PURE__ */ jsx(Section$1, {
 						title: "9. Yurt Dışına Veri Aktarımı",
@@ -5919,7 +5919,7 @@ function PrivacyPage() {
 					}),
 					/* @__PURE__ */ jsx(Section$1, {
 						title: "11. Politika Değişiklikleri",
-						children: /* @__PURE__ */ jsx("p", { children: "Bu politikayı zaman zaman güncelleyebiliriz. Önemli değişiklikleri uygulama içi bildirim veya banner ile ve gerektiğinde e-posta ile duyururuz. Her güncellemede sayfanın üstündeki yürürlük tarihi yenilenir." })
+						children: /* @__PURE__ */ jsx("p", { children: "Bu politika zaman zaman güncellenebilir. Önemli değişiklikler uygulama içi bildirim veya banner ile ve gerektiğinde e-posta ile duyurulur. Her güncellemede sayfanın üstündeki yürürlük tarihi yenilenir." })
 					}),
 					/* @__PURE__ */ jsxs("section", {
 						className: "rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 sm:p-6",
@@ -5930,7 +5930,7 @@ function PrivacyPage() {
 							}),
 							/* @__PURE__ */ jsx("p", {
 								className: "mt-2 text-sm text-[#A5B8AE]",
-								children: "Gizlilikle ilgili soru ve talepleriniz için bize e-posta gönderebilirsiniz. Tüm başvurulara en geç 30 gün içinde yanıt veririz. Veri sorumlusu: Mustafa Keskin (keskindev.com)."
+								children: "Gizlilikle ilgili soru ve talepleriniz için ekibimize e-posta gönderebilirsiniz. Tüm başvurulara en geç 30 gün içinde yanıt veririz. Veri sorumlusu: Mümin Pusulası Ekibi (keskindev.com)."
 							}),
 							/* @__PURE__ */ jsxs("a", {
 								href: `mailto:${CONTACT_EMAIL$1}`,
@@ -6029,7 +6029,7 @@ function TermsPage() {
 					}),
 					/* @__PURE__ */ jsx(Section, {
 						title: "1. Hizmetin Tanımı",
-						children: /* @__PURE__ */ jsx("p", { children: "Mümin Pusulası; namaz vakitleri, ezan hatırlatmaları, kıble pusulası, zikirmatik, kaza namazı takibi, dini günler, Kuran-ı Kerim okuma ve çevrimiçi tilavet dinleme gibi özellikler sunan, Mustafa Keskin (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır. Uygulama T.C. Diyanet İşleri Başkanlığı, Quran Foundation veya herhangi bir resmi kurumla kurumsal bağı olmayan, bağımsız bir çalışmadır." })
+						children: /* @__PURE__ */ jsx("p", { children: "Mümin Pusulası; namaz vakitleri, ezan hatırlatmaları, kıble pusulası, zikirmatik, kaza namazı takibi, dini günler, Kuran-ı Kerim okuma ve çevrimiçi tilavet dinleme gibi özellikler sunan, Mümin Pusulası Ekibi (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır. Uygulama T.C. Diyanet İşleri Başkanlığı, Quran Foundation veya herhangi bir resmi kurumla kurumsal bağı olmayan, bağımsız bir çalışmadır." })
 					}),
 					/* @__PURE__ */ jsx(Section, {
 						title: "2. Hesap",
@@ -6095,7 +6095,7 @@ function TermsPage() {
 					}),
 					/* @__PURE__ */ jsxs(Section, {
 						title: "5. Bilgilerin Doğruluğu ve Sorumluluk Reddi",
-						children: [/* @__PURE__ */ jsx("p", { children: "Namaz vakitleri ve kıble yönü astronomik hesaplamalara ve cihazınızın sensörlerine dayanır; konum, cihaz ayarları ve hesaplama yöntemine göre küçük farklılıklar gösterebilir. Önemli durumlarda resmi kaynaklarla teyit etmenizi öneririz." }), /* @__PURE__ */ jsx("p", { children: "Uygulama ve içerikleri \"olduğu gibi\" sunulur. Hizmetin kesintisiz veya hatasız olacağı garanti edilmez. Yürürlükteki mevzuatın izin verdiği ölçüde, Uygulamanın kullanımından doğabilecek dolaylı zararlardan sorumlu değiliz. Quran Foundation, Uygulamadan ve içeriklerin son kullanıcılar tarafından yorumlanmasından sorumlu değildir." })]
+						children: [/* @__PURE__ */ jsx("p", { children: "Namaz vakitleri ve kıble yönü astronomik hesaplamalara ve cihazınızın sensörlerine dayanır; konum, cihaz ayarları ve hesaplama yöntemine göre küçük farklılıklar gösterebilir. Önemli durumlarda resmi kaynaklarla teyit edilmesi önerilir." }), /* @__PURE__ */ jsx("p", { children: "Uygulama ve içerikleri \"olduğu gibi\" sunulur. Hizmetin kesintisiz veya hatasız olacağı garanti edilmez. Yürürlükteki mevzuatın izin verdiği ölçüde, Uygulamanın kullanımından doğabilecek dolaylı zararlardan sorumlu değiliz. Quran Foundation, Uygulamadan ve içeriklerin son kullanıcılar tarafından yorumlanmasından sorumlu değildir." })]
 					}),
 					/* @__PURE__ */ jsx(Section, {
 						title: "6. Reklamlar ve Üçüncü Taraf Hizmetleri",
@@ -6103,11 +6103,11 @@ function TermsPage() {
 					}),
 					/* @__PURE__ */ jsx(Section, {
 						title: "7. Fikri Mülkiyet",
-						children: /* @__PURE__ */ jsx("p", { children: "Uygulamanın tasarımı, yazılımı, logosu ve özgün içerikleri geliştiriciye aittir. Kuran içerikleri üzerindeki haklar Quran Foundation’a ve ilgili hak sahiplerine (mütercimler, kâriler, kayıt sahipleri) aittir." })
+						children: /* @__PURE__ */ jsx("p", { children: "Uygulamanın tasarımı, yazılımı, logosu ve özgün içerikleri Mümin Pusulası’na aittir. Kuran içerikleri üzerindeki haklar Quran Foundation’a ve ilgili hak sahiplerine (mütercimler, kâriler, kayıt sahipleri) aittir." })
 					}),
 					/* @__PURE__ */ jsx(Section, {
 						title: "8. Değişiklikler ve Sona Erme",
-						children: /* @__PURE__ */ jsx("p", { children: "Bu şartları ve Uygulamanın özelliklerini zaman zaman güncelleyebiliriz. Önemli değişiklikler uygulama içinde veya bu sayfada duyurulur ve yürürlük tarihi güncellenir. Şartları ihlal eden kullanıcıların erişimini kısıtlayabiliriz. Uygulamayı kaldırarak ve hesabınızın silinmesini talep ederek kullanımı istediğiniz zaman sonlandırabilirsiniz." })
+						children: /* @__PURE__ */ jsx("p", { children: "Bu şartlar ve Uygulamanın özellikleri zaman zaman güncellenebilir. Önemli değişiklikler uygulama içinde veya bu sayfada duyurulur ve yürürlük tarihi güncellenir. Şartları ihlal eden kullanıcıların erişimi kısıtlanabilir. Uygulamayı kaldırarak ve hesabınızın silinmesini talep ederek kullanımı istediğiniz zaman sonlandırabilirsiniz." })
 					}),
 					/* @__PURE__ */ jsx(Section, {
 						title: "9. Uygulanacak Hukuk",

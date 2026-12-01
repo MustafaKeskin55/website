@@ -58,7 +58,7 @@ export function TermsPage() {
           <Section title="1. Hizmetin Tanımı">
             <p>
               Mümin Pusulası; namaz vakitleri, ezan hatırlatmaları, kıble pusulası, zikirmatik, kaza namazı takibi, dini günler,
-              Kuran-ı Kerim okuma ve çevrimiçi tilavet dinleme gibi özellikler sunan, Mustafa Keskin (keskindev.com) tarafından
+              Kuran-ı Kerim okuma ve çevrimiçi tilavet dinleme gibi özellikler sunan, Mümin Pusulası Ekibi (keskindev.com) tarafından
               geliştirilen bağımsız bir uygulamadır. Uygulama T.C. Diyanet İşleri Başkanlığı, Quran Foundation veya herhangi bir
               resmi kurumla kurumsal bağı olmayan, bağımsız bir çalışmadır.
             </p>
@@ -111,12 +111,12 @@ export function TermsPage() {
           <Section title="5. Bilgilerin Doğruluğu ve Sorumluluk Reddi">
             <p>
               Namaz vakitleri ve kıble yönü astronomik hesaplamalara ve cihazınızın sensörlerine dayanır; konum, cihaz ayarları ve
-              hesaplama yöntemine göre küçük farklılıklar gösterebilir. Önemli durumlarda resmi kaynaklarla teyit etmenizi öneririz.
+              hesaplama yöntemine göre küçük farklılıklar gösterebilir. Önemli durumlarda resmi kaynaklarla teyit edilmesi önerilir.
             </p>
             <p>
               Uygulama ve içerikleri "olduğu gibi" sunulur. Hizmetin kesintisiz veya hatasız olacağı garanti edilmez. Yürürlükteki
-              mevzuatın izin verdiği ölçüde, Uygulamanın kullanımından doğabilecek dolaylı zararlardan sorumlu değiliz. Quran
-              Foundation, Uygulamadan ve içeriklerin son kullanıcılar tarafından yorumlanmasından sorumlu değildir.
+              mevzuatın izin verdiği ölçüde, Uygulamanın kullanımından doğabilecek dolaylı zararlardan sorumlu değiliz.
+              Quran Foundation, Uygulamadan ve içeriklerin son kullanıcılar tarafından yorumlanmasından sorumlu değildir.
             </p>
           </Section>
 
@@ -129,15 +129,15 @@ export function TermsPage() {
 
           <Section title="7. Fikri Mülkiyet">
             <p>
-              Uygulamanın tasarımı, yazılımı, logosu ve özgün içerikleri geliştiriciye aittir. Kuran içerikleri üzerindeki haklar
+              Uygulamanın tasarımı, yazılımı, logosu ve özgün içerikleri Mümin Pusulası’na aittir. Kuran içerikleri üzerindeki haklar
               Quran Foundation’a ve ilgili hak sahiplerine (mütercimler, kâriler, kayıt sahipleri) aittir.
             </p>
           </Section>
 
           <Section title="8. Değişiklikler ve Sona Erme">
             <p>
-              Bu şartları ve Uygulamanın özelliklerini zaman zaman güncelleyebiliriz. Önemli değişiklikler uygulama içinde veya bu
-              sayfada duyurulur ve yürürlük tarihi güncellenir. Şartları ihlal eden kullanıcıların erişimini kısıtlayabiliriz.
+              Bu şartlar ve Uygulamanın özellikleri zaman zaman güncellenebilir. Önemli değişiklikler uygulama içinde veya bu
+              sayfada duyurulur ve yürürlük tarihi güncellenir. Şartları ihlal eden kullanıcıların erişimi kısıtlanabilir.
               Uygulamayı kaldırarak ve hesabınızın silinmesini talep ederek kullanımı istediğiniz zaman sonlandırabilirsiniz.
             </p>
           </Section>
