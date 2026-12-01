@@ -30,25 +30,22 @@ async function internalFetch(path, request, env) {
 
     if (env && env.ASSETS) {
       const baseOrigin = request && request.url ? request.url : WORKERS_ORIGIN;
-      const assetPath = path === '/' ? '/index.html' : path;
-      const candidates = assetPath.includes('.') ? [assetPath] : [assetPath, `${assetPath}.html`];
+      const candidates = path === '/' ? ['/', '/index.html'] : path.includes('.') ? [path] : [path, `${path}.html`];
 
+      let lastStatus = 0;
       for (const p of candidates) {
         const assetUrl = new URL(p, baseOrigin);
-        const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+        const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET', redirect: 'follow' }));
+        lastStatus = res.status;
         if (res.ok) {
           const text = await res.text();
           return { ok: true, status: res.status, ms: Date.now() - t0, text };
         }
       }
+      return { ok: false, status: lastStatus, ms: Date.now() - t0, text: '' };
     }
 
-    const res = await fetch(`${WORKERS_ORIGIN}${path}`, {
-      method: 'GET',
-      headers: { 'Cache-Control': 'no-cache', 'User-Agent': 'MuminPusulasi-SEO-Audit/1.0' },
-    });
-    const text = await res.text();
-    return { ok: res.ok, status: res.status, ms: Date.now() - t0, text };
+    return { ok: false, status: 500, ms: Date.now() - t0, text: '', error: 'ASSETS binding missing' };
   } catch (err) {
     return { ok: false, status: 0, ms: Date.now() - t0, text: '', error: err.message };
   }
