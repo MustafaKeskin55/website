@@ -1,0 +1,69 @@
+# Mümin Pusulası — Genişletilmiş Teknik ve İçerik Referansı (llms-full.txt)
+
+> Bu doküman; arama motorları, yapay zekâ yanıt motorları ve teknik incelemeler için Mümin Pusulası Android uygulamasının doğrulanmış mimarisini, hesaplama formüllerini, widget envanterini ve sık sorulan soruların net yanıtlarını içerir.
+
+## 1. Uygulama Kimliği ve Dağıtım Bilgileri
+
+- **Uygulama Adı:** Mümin Pusulası
+- **Sürüm:** v1.3.4 (versionCode 14)
+- **Geliştirici:** Mustafa Keskin (https://keskindev.com)
+- **İletişim:** destek@muminpusulasi.com
+- **Resmi Web Sitesi:** https://muminpusulasi.keskindev.com/
+- **Google Play:** https://play.google.com/store/apps/details?id=com.muminpusulasi.app
+- **Hedef Platform:** Android 8.0+ (minSdk 26, compileSdk/targetSdk 36)
+- **Teknoloji Yığını:** Kotlin, Jetpack Compose, Material 3, Room Database, Android Glance / AppWidget
+- **Bağımsızlık Notu:** Mümin Pusulası bağımsız bir yazılım girişimidir; T.C. Diyanet İşleri Başkanlığı veya başka bir resmi kurumla kurumsal ortaklığı bulunmaz. Hesaplamalar Diyanet'in astronomik vakit açılarıyla (Fecr 18°, Yatsı 17°) uyumlu yerel algoritmalarla yapılır.
+
+## 2. 8 Android Ana Ekran Widget'ı Envanteri
+
+1. **Namaz Vakit Tablosu (4×2):** İmsak, Güneş, Öğle, İkindi, Akşam ve Yatsı vakitlerini şehir bilgisi ve sıradaki vakit geri sayımıyla gösterir.
+2. **Sıradaki Vakit Sayacı (3×1):** Bir sonraki ezan vaktini ve kalan süreyi kompakt yatay şeritte sunar.
+3. **Günün Âyet-i Kerîmesi (3×1):** Arapça metin, Türkçe meal ve sûre kaynağını ana ekranda günlük olarak yeniler.
+4. **Canlı Zikirmatik (2×2):** Uygulamayı açmadan doğrudan widget üzerinden `+1` zikir artırma ve sıfırlama imkânı verir.
+5. **Kaza Namazı Takibi (3×1):** Sabah, Öğle, İkindi, Akşam ve Yatsı kaza borçlarını ve 7 günlük ibadet zincirini özetler.
+6. **Ramazan İftar ve Sahur Sayacı (3×1):** İmsak ve iftar vakitlerine kalan süreyi ve iftar duasını gösterir.
+7. **Günün Duası (3×1):** Sahih hadis kaynaklarından günlük me'sur duaları Arapça/Türkçe olarak taşır.
+8. **Sesli Peygamberler Tarihi Çalar (3×1):** Kıssa ses oynatıcısını doğrudan ana ekrandan başlatır ve kontrol eder.
+
+## 3. Doze Mode Ezan Alarmı ve Akıllı Cami Modu
+
+- Android 6.0+ cihazlarda ekran kapandıktan bir süre sonra sistem **Doze Mode** (derin uyku) durumuna geçer ve standart arka plan bildirimlerini toplu pencerelere erteler. Bu durum sabah ezanı gibi zaman-kritik alarmların geç çalmasına yol açar.
+- Mümin Pusulası, zamanlama için Android çekirdeğindeki `AlarmManager.setExactAndAllowWhileIdle()` yöntemini ve `SCHEDULE_EXACT_ALARM` iznini kullanır.
+- **Akıllı Cami Modu:** Ezan vakti girdiğinde kullanıcının tercih ettiği süre boyunca cihazı sessize veya titreşime alır, vakit çıkışında önceki ses profiline otomatik geri döndürür.
+- **Cihaz Markası Optimizasyonları (Samsung, Xiaomi, Huawei, Oppo):** Marka bazlı agresif pil öldürücüleri (Sleeping Apps, MIUI Otomatik Başlatma, App Launch) devre dışı bırakmak için detaylı rehber: https://muminpusulasi.keskindev.com/ezan-alarmi-doze-mode
+
+## 4. Kıble Açısı Hesaplama Yöntemi ve Seçili Türkiye İlleri
+
+- **Kâbe Koordinatı:** `21.422477° N, 39.826181° E`
+- **Gerçek Kuzey Kıble Azimutu (Great-Circle):** `atan2(sin(Δλ), cos(φ1)*tan(φ2) - sin(φ1)*cos(Δλ))` ([0°, 360°) aralığında normalize edilir).
+- **Manyetik Sapma (Declination):** Türkiye genelinde doğu yönlü yaklaşık `+4,5°` ile `+6,5°` (ortalama `~5,5°`) sapma vardır. Mümin Pusulası uygulaması `android.hardware.GeomagneticField` sınıfı ile kullanıcının güncel enlem, boylam ve tarihine göre gerçek manyetik sapmayı hesaplar.
+- **Örnek Şehirler ve 30 Günlük Vakit Sayfaları:**
+  - İstanbul (34): 151,6° Güneydoğu • 2.405 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/istanbul
+  - Ankara (06): 160,2° Güney • 2.162 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/ankara
+  - İzmir (35): 143,7° Güneydoğu • 2.246 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/izmir
+  - Bursa (16): 150,8° Güneydoğu • 2.322 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/bursa
+  - Antalya (07): 150,4° Güneydoğu • 1.932 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/antalya
+  - Konya (42): 156,9° Güneydoğu • 1.960 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/konya
+  - Adana (01): 164,7° Güney • 1.786 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/adana
+  - Gaziantep (27): 171,6° Güney • 1.755 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/gaziantep
+  - Diyarbakır (21): 181,3° Güney • 1.834 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/diyarbakir
+  - Trabzon (61): 179,7° Güney • 2.177 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/trabzon
+  - Samsun (55): 170,5° Güney • 2.233 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/samsun
+  - Erzurum (25): 184,2° Güney • 2.060 km → https://muminpusulasi.keskindev.com/namaz-vakitleri/erzurum
+- 81 il namaz vakitleri hub: https://muminpusulasi.keskindev.com/namaz-vakitleri
+- Online zikirmatik: https://muminpusulasi.keskindev.com/zikirmatik
+- 2026–2027 dini günler takvimi: https://muminpusulasi.keskindev.com/dini-gunler
+- Esmâü'l-Hüsnâ (99 İsim): https://muminpusulasi.keskindev.com/esmaul-husna
+- 81 ilin tam tablosu: https://muminpusulasi.keskindev.com/kible-acilari
+
+## 5. Kaza Namazı Hesaplama Standardı
+
+- Günlük farz ve vacip kaza hesabı 6 vakit üzerinden yapılır: **Sabah (2 rekât farz)**, **Öğle (4 rekât farz)**, **İkindi (4 rekât farz)**, **Akşam (3 rekât farz)**, **Yatsı (4 rekât farz)** ve **Vitir (3 rekât vacip)** — günlük toplam **20 rekât**.
+- Etkileşimli web hesaplayıcısı: https://muminpusulasi.keskindev.com/kaza-namazi-hesaplama
+
+## 6. Sık Sorulan Sorular (Doğrudan Yanıtlar)
+
+- **Mümin Pusulası internetsiz çalışır mı?** Evet. Şehir veya koordinat seçildikten sonra yerel astronomik güneş formülleriyle 365 gün boyunca internet bağlantısı olmadan namaz vakitlerini ve kıble açısını hesaplar.
+- **Sabah ezanında telefon kilitliyken alarm çalar mı?** Evet. `AlarmManager.setExactAndAllowWhileIdle()` altyapısı sayesinde cihaz derin uykudayken bile tam dakikasında alarm tetiklenir.
+- **Konum ve ibadet kayıtları sunucuya gönderilir mi?** Hayır. GPS/konum bilgisi yalnızca cihazda hesaplama için kullanılır; kaza çetelesi ve zikir sayıları yerel Room veritabanında saklanır.
+- **Uygulama ücretsiz mi ve hesap gerektirir mi?** Uygulama ücretsizdir ve resmi Google Play Store üzerinden indirilebilir. Temel ibadet ve vakit özelliklerini kullanmak için hesap oluşturma zorunluluğu yoktur; uygulama içinde Google AdMob reklam yapılandırması (`app-ads.txt`) bulunur.

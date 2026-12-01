@@ -4,15 +4,77 @@
   X-XSS-Protection: 1; mode=block
   Referrer-Policy: strict-origin-when-cross-origin
 
+# Admin panelini arama indekslerinden hariç tut
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+
+# HTML Sayfalar (Temiz uzantısız rotalar + .html)
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/namaz-vakitleri
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/namaz-vakitleri/*
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600
+
+/zikirmatik
+  Cache-Control: public, max-age=0, must-revalidate
+
+/dini-gunler
+  Cache-Control: public, max-age=0, must-revalidate
+
+/esmaul-husna
+  Cache-Control: public, max-age=0, must-revalidate
+
+/kible-acilari
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ezan-alarmi-doze-mode
+  Cache-Control: public, max-age=0, must-revalidate
+
+/android-namaz-widgetlari
+  Cache-Control: public, max-age=0, must-revalidate
+
+/kaza-namazi-hesaplama
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# SEO & GEO Keşif Dosyaları
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=86400
+
 # Static Assets Caching
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 
 /*.css
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /*.js
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=3600, must-revalidate
 
 # AdMob app-ads.txt Doğrulaması
 /app-ads.txt

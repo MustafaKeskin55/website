@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@source "../src/seo-pages.js";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+  --color-obsidian: #070E0B;
+  --color-surface: #0D1B15;
+  --color-surface-elevated: #12241C;
+  --color-gold: #E5C158;
+  --color-emerald-brand: #158058;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #070E0B;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #070E0B;
+    color: #F4F6F5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070E0B;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #162B22;
+    border-radius: 9999px;
+    border: 2px solid #070E0B;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #158058;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

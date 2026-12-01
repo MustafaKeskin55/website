@@ -2,6 +2,10 @@
 // Live Remote Config & Assets handler with strict security & Edge Cache persistence + D1 Database Storage
 
 import { handleRegister, handleAdminMembers } from './members.js';
+import { handleAnalyticsEvent, handleAdminFunnel } from './analytics.js';
+import { getCityBySlug } from './prayer-engine.js';
+import { renderNamazVakitleriHub, renderCityPrayerPage, renderDynamicSitemapXml } from './seo-pages.js';
+import { handlePlayStats } from './play-store.js';
 
 let memoryConfig = null;
 
@@ -13,7 +17,9 @@ const DEFAULT_CONFIG = {
   quranApiUrl: "https://api.quran.com/api/v4/",
   audioCdnUrl: "https://download.quranicaudio.com/quran/",
   deletedWallpaperIds: [],
-  customWallpapers: []
+  customWallpapers: [],
+  fridayMessages: [],
+  activeFridayMessage: ""
 };
 
 const AUTHORIZED_ADMIN_EMAIL = "mustafakeksinn@gmail.com";
@@ -100,6 +106,14 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Direct APK download disabled — distribute solely via Google Play
+    if (url.pathname.toLowerCase().endsWith('.apk')) {
+      return new Response('404 Not Found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
+    }
+
     // ── API: CORS Headers ──────────────────────────────────────────────────────
     const headers = {
       'Access-Control-Allow-Origin': '*',
@@ -116,8 +130,36 @@ export default {
       return handleAdminMembers(request, url, env, headers);
     }
 
+    if (url.pathname === '/api/admin/funnel') {
+      return handleAdminFunnel(request, url, env, headers, isRequestAuthorized);
+    }
+
+    if (url.pathname === '/api/analytics/event') {
+      return handleAnalyticsEvent(request, env, ctx, headers);
+    }
+
     if (url.pathname === '/api/members/google') {
       return handleRegister(request, env, ctx, headers);
+    }
+
+    if (url.pathname === '/api/play-stats') {
+      return handlePlayStats(request, ctx, headers);
+    }
+
+    // ── API: /api/cuma-mesajlari (Canlı Cloudflare D1 veritabanından çek) ───────
+    if (url.pathname === '/api/cuma-mesajlari') {
+      if (env && env.DB) {
+        try {
+          const { results } = await env.DB.prepare(
+            'SELECT mesaj FROM cuma_mesajlari ORDER BY id ASC'
+          ).all();
+          const messages = (results || []).map(r => r.mesaj ? r.mesaj.trim() : '').filter(Boolean);
+          return new Response(JSON.stringify({ success: true, count: messages.length, messages }), { headers });
+        } catch (err) {
+          return new Response(JSON.stringify({ error: err.message, success: false }), { status: 500, headers });
+        }
+      }
+      return new Response(JSON.stringify({ success: false, error: 'D1 veritabanı bağlantısı bulunamadı.' }), { status: 500, headers });
     }
 
     // ── API: /api/config ───────────────────────────────────────────────────────
@@ -237,7 +279,9 @@ export default {
             quranApiUrl: body.quranApiUrl ? String(body.quranApiUrl).trim() : current.quranApiUrl,
             audioCdnUrl: body.audioCdnUrl ? String(body.audioCdnUrl).trim() : current.audioCdnUrl,
             deletedWallpaperIds: Array.isArray(body.deletedWallpaperIds) ? body.deletedWallpaperIds : (current.deletedWallpaperIds || []),
-            customWallpapers: Array.isArray(body.customWallpapers) ? body.customWallpapers : (current.customWallpapers || [])
+            customWallpapers: Array.isArray(body.customWallpapers) ? body.customWallpapers : (current.customWallpapers || []),
+            fridayMessages: Array.isArray(body.fridayMessages) ? body.fridayMessages : (current.fridayMessages || []),
+            activeFridayMessage: body.activeFridayMessage !== undefined ? String(body.activeFridayMessage).trim() : (current.activeFridayMessage || '')
           };
 
           memoryConfig = newConfig;
@@ -278,11 +322,50 @@ export default {
       }
     } // Close if (url.pathname === '/api/config')
 
+    // ── Programmatic SEO Routes (81 İl Namaz Vakitleri & Dynamic Sitemap) ──────
+    if (request.method === 'GET' && (url.pathname === '/namaz-vakitleri' || url.pathname === '/namaz-vakitleri/')) {
+      return new Response(renderNamazVakitleriHub(), {
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=1800, stale-while-revalidate=3600'
+        }
+      });
+    }
+
+    if (request.method === 'GET' && url.pathname.startsWith('/namaz-vakitleri/')) {
+      const slug = url.pathname.slice('/namaz-vakitleri/'.length).replace(/\/+$/, '');
+      const city = getCityBySlug(slug);
+      if (city) {
+        return new Response(renderCityPrayerPage(city), {
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=1800, stale-while-revalidate=3600'
+          }
+        });
+      }
+      return new Response('404 Not Found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
+    }
+
+    if (request.method === 'GET' && url.pathname === '/sitemap.xml') {
+      return new Response(renderDynamicSitemapXml(), {
+        headers: {
+          'Content-Type': 'application/xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600'
+        }
+      });
+    }
+
     // ── Static Assets (Web Sitesi, Admin Paneli ve Görseller) ───────────────────
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }
 
-    return new Response("Mümin Pusulası Web & API", { status: 200 });
+    return new Response("404 Not Found", {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
   },
 };

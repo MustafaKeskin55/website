@@ -1,363 +1,39 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" prefix="og: https://ogp.me/ns#">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gizlilik Politikası ve Güvenlik - Mümin Pusulası</title>
-  <meta name="description" content="Mümin Pusulası Gizlilik Politikası, KVKK & GDPR Aydınlatma Metni, Veri Güvenliği ve Kullanım Koşulları." />
-  <meta name="theme-color" content="#071912" />
-  <link rel="icon" type="image/png" href="images/00_app_icon_512x512.png" />
-  <link rel="apple-touch-icon" href="images/00_app_icon_512x512.png" />
+  <title>Gizlilik Politikası ve Veri Güvenliği | Mümin Pusulası</title>
+  <meta name="description" content="Mümin Pusulası gizlilik politikası: toplanan veriler, Quran Foundation API kullanımı, veri güvenliği, saklama süreleri ve hesap/veri silme hakları." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#070E0B" />
+  <link rel="canonical" href="https://muminpusulasi.keskindev.com/privacy" />
+  <link rel="alternate" hreflang="tr" href="https://muminpusulasi.keskindev.com/privacy" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Google Fonts -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://muminpusulasi.keskindev.com/privacy" />
+  <meta property="og:title" content="Gizlilik Politikası ve Veri Güvenliği | Mümin Pusulası" />
+  <meta property="og:description" content="Mümin Pusulası gizlilik politikası: toplanan veriler, Quran Foundation API kullanımı, veri güvenliği, saklama süreleri ve hesap/veri silme hakları." />
+  <meta property="og:image" content="https://muminpusulasi.keskindev.com/images/00_app_icon_512x512.png" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="Mümin Pusulası" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Gizlilik Politikası ve Veri Güvenliği | Mümin Pusulası" />
+  <meta name="twitter:description" content="Mümin Pusulası gizlilik politikası: toplanan veriler, Quran Foundation API kullanımı, veri güvenliği, saklama süreleri ve hesap/veri silme hakları." />
+  <meta name="twitter:image" content="https://muminpusulasi.keskindev.com/images/00_app_icon_512x512.png" />
+
+  <link rel="icon" type="image/png" href="/images/00_app_icon_512x512.png" />
+  <link rel="apple-touch-icon" href="/images/00_app_icon_512x512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .legal-page-header {
-      padding: 7rem 0 3rem;
-      text-align: center;
-      position: relative;
-    }
-    .legal-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--radius-xl);
-      padding: 2.5rem;
-      margin-bottom: 2rem;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    }
-    .legal-card h2 {
-      font-size: 1.5rem;
-      color: var(--gold-300);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .legal-card h3 {
-      font-size: 1.15rem;
-      color: var(--gold-200);
-      margin: 1.5rem 0 0.5rem;
-    }
-    .legal-card p, .legal-card li {
-      color: var(--text-secondary);
-      line-height: 1.75;
-      font-size: 0.98rem;
-    }
-    .legal-card ul {
-      margin: 0.8rem 0 1rem 1.5rem;
-    }
-    .legal-card li {
-      margin-bottom: 0.5rem;
-    }
-    .badge-updated {
-      display: inline-block;
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: var(--gold-400);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    .back-home-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-weight: 600;
-      padding: 0.6rem 1.2rem;
-      border-radius: 50px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-glass);
-      transition: all 0.3s ease;
-      margin-bottom: 1.5rem;
-    }
-    .back-home-btn:hover {
-      background: rgba(212, 175, 55, 0.15);
-      border-color: var(--gold-400);
-      transform: translateX(-3px);
-    }
-    .highlight-box {
-      background: rgba(16, 185, 129, 0.08);
-      border-left: 4px solid var(--primary-500);
-      padding: 1.2rem 1.5rem;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      margin: 1.2rem 0;
-    }
-    .highlight-box p {
-      color: #e2e8f0;
-      margin: 0;
-      font-weight: 500;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/app.css?v=502" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://muminpusulasi.keskindev.com/"},{"@type":"ListItem","position":2,"name":"Gizlilik Politikası","item":"https://muminpusulasi.keskindev.com/privacy"}]}</script>
 </head>
-<body>
-
-  <!-- Ambient Glow Backgrounds -->
-  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
-  <div class="ambient-glow glow-top-right" aria-hidden="true"></div>
-
-  <!-- Geometric Pattern Overlay -->
-  <div class="islamic-grid-pattern" aria-hidden="true"></div>
-
-  <!-- HEADER / NAVBAR -->
-  <header class="site-header" id="header">
-    <div class="container header-container">
-      <a href="index.html" class="brand-logo" id="brand-logo">
-        <img src="images/logo.png" alt="Mümin Pusulası Logo" class="logo-img" />
-        <div class="brand-text">
-          <span class="brand-name">Mümin Pusulası</span>
-          <span class="brand-sub">İslami Yaşam Rehberi</span>
-        </div>
-      </a>
-
-      <!-- Desktop & Mobile Navigation Drawer -->
-      <nav class="main-nav" id="main-nav" aria-label="Ana Menü">
-        <div class="mobile-nav-header">
-          <div class="brand-logo">
-            <img src="images/logo.png" alt="Mümin Pusulası" class="logo-img" />
-            <div class="brand-text">
-              <span class="brand-name">Mümin Pusulası</span>
-              <span class="brand-sub">İslami Yaşam Rehberi</span>
-            </div>
-          </div>
-          <button class="mobile-close-btn" id="mobile-close-btn" aria-label="Menüyü Kapat">&times;</button>
-        </div>
-
-        <ul class="nav-links">
-          <li>
-            <a href="index.html" class="nav-link">
-              <span class="nav-icon">🏠</span>
-              <span>Ana Sayfa</span>
-            </a>
-          </li>
-          <li>
-            <a href="index.html#features" class="nav-link">
-              <span class="nav-icon">✨</span>
-              <span>Özellikler</span>
-            </a>
-          </li>
-          <li>
-            <a href="index.html#live-demo" class="nav-link">
-              <span class="nav-icon">🕌</span>
-              <span>Canlı Vakitler</span>
-            </a>
-          </li>
-          <li>
-            <a href="index.html#qibla-showcase" class="nav-link">
-              <span class="nav-icon">🧭</span>
-              <span>Kıble Pusulası</span>
-            </a>
-          </li>
-          <li>
-            <a href="privacy.html" class="nav-link">
-              <span class="nav-icon">📜</span>
-              <span>Gizlilik & Güvenlik</span>
-            </a>
-          </li>
-        </ul>
-
-        <!-- Mobile Drawer Action Buttons -->
-        <div class="mobile-nav-actions">
-          <a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow mobile-action-btn">
-            <span>Google Play'den İndir</span>
-          </a>
-        </div>
-      </nav>
-
-      <!-- Backdrop Overlay for Mobile Drawer -->
-      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
-
-      <div class="header-actions">
-        <a href="index.html#download" class="btn btn-primary btn-glow nav-btn">
-          <span>İndir</span>
-        </a>
-
-        <!-- Animated Hamburger Button -->
-        <button class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
-          <span class="hamburger-line line-1"></span>
-          <span class="hamburger-line line-2"></span>
-          <span class="hamburger-line line-3"></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT -->
-  <main class="container" style="max-width: 900px; padding-bottom: 4rem;">
-    
-    <div class="legal-page-header">
-      <a href="index.html" class="back-home-btn">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        <span>Ana Sayfaya Dön</span>
-      </a>
-      <div class="badge-updated">Son Güncelleme: 2026</div>
-      <h1 class="hero-title" style="font-size: 2.4rem; margin-bottom: 0.5rem;">
-        Gizlilik Politikası, Güvenlik & <br />
-        <span class="gold-gradient-text">Kullanım Şartları</span>
-      </h1>
-      <p class="hero-description" style="margin: 0 auto; max-width: 650px;">
-        Mümin Pusulası olarak kullanıcılarımızın mahremiyetine ve kişisel verilerinin korunmasına en üst düzeyde önem veriyoruz.
-      </p>
-    </div>
-
-    <!-- BÖLÜM 1: GİZLİLİK POLİTİKASI & KVKK / GDPR -->
-    <section class="legal-card">
-      <h2>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        1. Gizlilik Politikası & KVKK / GDPR Aydınlatma Metni
-      </h2>
-      <p>
-        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) uyarınca, <strong>Mümin Pusulası</strong> mobil uygulaması ("Uygulama") tamamen kullanıcı gizliliği merkezli olarak geliştirilmiştir.
-      </p>
-      
-      <div class="highlight-box">
-        <p>🔒 <strong>Özet İlke:</strong> Konumunuz ve ibadet kayıtlarınız dahil hiçbir kişisel veriniz uzak sunuculara iletilmez, satılmaz veya 3. şahıslarla paylaşılmaz.</p>
-      </div>
-
-      <h3>A. Konum Bilgileri (GPS ve Ağ Konumu)</h3>
-      <p>
-        Uygulama, yalnızca bulunduğunuz şehre ve koordinata ait en doğru ezan vakitlerini hesaplamak ve kıble açısını belirlemek için anlık konum izni talep eder.
-      </p>
-      <ul>
-        <li>Konum verisi cihazınızın işlemcisinde yerel olarak işlenir.</li>
-        <li>Hiçbir sunucuya, bulut veritabanına veya analiz şirketine aktarılmaz.</li>
-        <li>Uygulamayı konum izni vermeden de manuel şehir seçimi ile eksiksiz kullanabilirsiniz.</li>
-      </ul>
-
-      <h3>B. Sensör Verileri (Manyetometre, İvmeölçer, Haptik Motor)</h3>
-      <p>
-        Kıble pusulasının doğru çalışabilmesi için cihazınızın pusula sensörü (manyetometre) ve ivmeölçeri kullanılır. Kabe yönü tespit edildiğinde verilen haptik titreşim tamamen cihaz içi geri bildirimdir. Bu sensör verileri hiçbir şekilde kaydedilmez veya iletilmez.
-      </p>
-
-      <h3>C. İbadet Çetelesi ve Kişisel Kayıtlar</h3>
-      <p>
-        Kaza namazı sayılarınız, zikirmatik sayaçlarınız ve ibadet zincirleriniz (streak) yalnızca cihazınızın yerel <code>Room Database</code> / <code>EncryptedSharedPreferences</code> belleğinde saklanır.
-      </p>
-    </section>
-
-    <!-- BÖLÜM 2: VERİ GÜVENLİĞİ VE İZİNLER -->
-    <section class="legal-card">
-      <h2>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        2. Veri Güvenliği ve İzinlerin Amacı
-      </h2>
-      <p>
-        Uygulamamız Android işletim sistemi tarafından talep edilen asgari izinlerle çalışmaktadır:
-      </p>
-      <ul>
-        <li><strong>Bildirim İzni (POST_NOTIFICATIONS):</strong> Ezan vakitlerinde size ezan ve vakit hatırlatma alarmlarını göndermek için kullanılır.</li>
-        <li><strong>Tam Zamanlı Alarm İzni (SCHEDULE_EXACT_ALARM):</strong> Android Doze (derin uyku) modunda bile ezan vaktinin tam dakikasında şaşmadan çalmasını sağlamak için gereklidir.</li>
-        <li><strong>Titreşim İzni (VIBRATE):</strong> Ezan alarmı ve zikirmatik çekiminde dokunsal geri bildirim sağlar.</li>
-      </ul>
-      <p>
-        Uygulama mikrofon, kamera, rehber, fotoğraflar veya SMS gibi hiçbir gereksiz izne erişim istemez.
-      </p>
-    </section>
-
-    <!-- BÖLÜM 3: KULLANICI SÖZLEŞMESİ & HİZMET ŞARTLARI -->
-    <section class="legal-card">
-      <h2>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-          <polyline points="10 9 9 9 8 9"></polyline>
-        </svg>
-        3. Kullanıcı Sözleşmesi ve Şartlar
-      </h2>
-      <p>
-        Mümin Pusulası uygulamasını veya web sitesini kullanarak aşağıdaki maddeleri kabul etmiş sayılırsınız:
-      </p>
-      <ul>
-        <li><strong>Bağımsız Hizmet & Hesaplama Parametreleri:</strong> Mümin Pusulası bağımsız bir yazılım girişimidir ve herhangi bir resmi kurumla doğrudan kurumsal ortaklığı bulunmamaktadır. Namaz vakitleri ve kıble açıları, coğrafi koordinatlar ve evrensel astronomik güneş pozisyonu formülleri esas alınarak bağımsız algoritmalarla hesaplanmaktadır.</li>
-        <li><strong>Fikri Mülkiyet:</strong> Mümin Pusulası tasarım, logo, arayüz ve yazılım kodları telif hakları ile korunmaktadır.</li>
-        <li><strong>Değişiklik Hakkı:</strong> Hizmet kalitesini artırmak adına arayüz ve özellik güncellemeleri periyodik olarak yayınlanabilir.</li>
-      </ul>
-    </section>
-
-    <!-- BÖLÜM 4: İLETİŞİM VE DESTEK -->
-    <section class="legal-card" style="text-align: center;">
-      <h2>
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
-        4. İletişim & Hak Talepleri
-      </h2>
-      <p style="margin-bottom: 1.5rem;">
-        Kişisel verileriniz, gizlilik veya uygulamayla ilgili her türlü öneri ve sorularınız için bize resmi destek e-posta adresimiz üzerinden ulaşabilirsiniz:
-      </p>
-      <a href="mailto:destek@muminpusulasi.com" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
-        <span>destek@muminpusulasi.com</span>
-      </a>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-col brand-col">
-        <div class="footer-logo">
-          <img src="images/logo.png" alt="Mümin Pusulası" class="logo-img-sm" />
-          <span class="footer-brand-title">Mümin Pusulası</span>
-        </div>
-        <p class="footer-about-text">
-          Hassas coğrafi koordinat ve astronomik güneş pozisyonu formülleriyle çalışan, pil dostu, internetsiz ve modern bağımsız İslami ibadet rehberi.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-heading">Hızlı Bağlantılar</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Ana Sayfa</a></li>
-          <li><a href="index.html#features">Özellikler</a></li>
-          <li><a href="index.html#live-demo">Canlı Vakit Tablosu</a></li>
-          <li><a href="index.html#qibla-showcase">Kıble Pusulası</a></li>
-          <li><a href="index.html#download">İndir</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-heading">Yasal Bilgiler</h4>
-        <ul class="footer-links">
-          <li><a href="privacy.html">Gizlilik Politikası ve Güvenlik</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4 class="footer-heading">İletişim</h4>
-        <a href="mailto:destek@muminpusulasi.com" class="support-email-link">
-          <span>destek@muminpusulasi.com</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-container">
-        <p>© 2026 Mümin Pusulası. Tüm Hakları Saklıdır.</p>
-        <p class="footer-disclaimer">Gizliliğinize tam saygı duyar; verileriniz cihazınızda kalır.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
+<body class="bg-[#070E0B] text-[#F4F6F5]">
+  <div id="root"><link rel="preload" as="image" href="/images/00_app_icon_512x512.png"/><div class="flex min-h-screen flex-col bg-[#070E0B] text-[#F4F6F5]"><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#E5C158] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#070E0B]">İçeriğe geç</a><header class="sticky top-0 z-40 h-[64px] border-b border-white/[0.08] bg-[#070E0B]/85 backdrop-blur-xl sm:h-[68px]"><div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"><a href="/" class="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"><img src="/images/00_app_icon_512x512.png" alt="Mümin Pusulası" width="38" height="38" class="h-9 w-9 shrink-0 rounded-xl border border-[#E5C158]/35 object-cover shadow-sm"/><div class="flex flex-col leading-tight"><span class="text-[15px] font-bold tracking-tight text-[#F4F6F5]">Mümin Pusulası</span><span class="text-[11px] font-medium text-[#E5C158]">Namaz Vakitleri &amp; Kıble</span></div></a><nav aria-label="Ana Menü" class="hidden items-center gap-1 lg:flex"><a href="/namaz-vakitleri" class="rounded-full px-3.5 py-2 text-[13.5px] font-medium transition text-[#B6C7BE] hover:bg-white/[0.06] hover:text-white">Namaz Vakitleri</a><a href="/zikirmatik" class="rounded-full px-3.5 py-2 text-[13.5px] font-medium transition text-[#B6C7BE] hover:bg-white/[0.06] hover:text-white">Zikirmatik</a><a href="/kible-acilari" class="rounded-full px-3.5 py-2 text-[13.5px] font-medium transition text-[#B6C7BE] hover:bg-white/[0.06] hover:text-white">Kıble</a><a href="/dini-gunler" class="rounded-full px-3.5 py-2 text-[13.5px] font-medium transition text-[#B6C7BE] hover:bg-white/[0.06] hover:text-white">Dini Günler</a><a href="/esmaul-husna" class="rounded-full px-3.5 py-2 text-[13.5px] font-medium transition text-[#B6C7BE] hover:bg-white/[0.06] hover:text-white">Esmâü’l-Hüsnâ</a><a href="/kaza-namazi-hesaplama" class="rounded-full px-3.5 py-2 text-[13.5px] font-medium transition text-[#B6C7BE] hover:bg-white/[0.06] hover:text-white">Kaza Hesapla</a></nav><div class="flex items-center gap-2"><a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-[#158058] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#199969] sm:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-3.5 w-3.5" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span>İndir</span></a><a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-2 rounded-full border border-emerald-400/25 bg-[#158058] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#199969] sm:inline-flex"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-3.5 w-3.5" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><span>Google Play’den İndir</span></a><button type="button" aria-label="Menüyü Aç" aria-expanded="false" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0D1B15] text-[#F4F6F5] transition hover:border-[#E5C158]/35 lg:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></header><div class="flex-1"><main id="main-content"><section class="border-b border-white/[0.08] bg-[#09140F] py-10 sm:py-16"><div class="mx-auto max-w-6xl px-4 sm:px-6"><nav aria-label="İçerik Haritası" class="mb-4 flex items-center gap-2 text-xs text-[#8CA297]"><a href="/" class="text-[#E5C158] hover:underline">Ana Sayfa</a><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-3.5 w-3.5" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span aria-current="page">Gizlilik Politikası</span></nav><h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-4xl">Gizlilik Politikası ve Veri Güvenliği</h1><p class="mt-3 max-w-3xl text-sm leading-relaxed text-[#A5B8AE] sm:text-base">Bu politika, Mümin Pusulası mobil uygulamasının (&quot;Uygulama&quot;) hangi bilgileri topladığını, bunları neden ve nasıl kullandığını, nasıl koruduğunu ve bu bilgiler üzerindeki haklarınızı açıklar.</p><p class="mt-3 text-xs font-semibold text-[#E5C158]">Yürürlük ve son güncelleme tarihi: <!-- -->1 Aralık 2026</p></div></section><section class="py-10 sm:py-16"><article class="mx-auto max-w-4xl space-y-6 px-4 sm:px-6"><div class="rounded-2xl border border-[#E5C158]/30 bg-[#12241C] p-5 sm:p-6"><div class="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E5C158]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-4 w-4" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Temel İlke</span></div><p class="text-sm leading-relaxed text-white">Yalnızca hizmeti sunmak için gereken en az veriyi topluyoruz. Konumunuz, kaza çeteleniz ve zikir sayaçlarınız yalnızca kendi cihazınızda saklanır. Verilerinizi satmayız ve reklam profili oluşturmak için kullanmayız.</p></div><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">1. Kapsam ve Quran Foundation API Kullanımı</h2><p>Mümin Pusulası, Mustafa Keskin (keskindev.com) tarafından geliştirilen bağımsız bir uygulamadır (&quot;biz&quot;). Uygulama; Kuran-ı Kerim metni, mealler ve tilavet (ses) kayıtları için <strong class="text-white">Quran Foundation API’lerini</strong> kullanır. Bu içerikler Quran Foundation’ın<!-- --> <a href="https://quran.com" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">Quran.com</a> ve <a href="https://quranreflect.com" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">QuranReflect</a> <!-- -->ekosisteminden, Quran Foundation’ın geliştirici şartlarına uygun olarak sağlanır.</p><p>Mümin Pusulası, Quran Foundation’ın resmi bir uygulaması değildir. Kuran metni ve ilgili bilgiler, kullanıcılardan hiçbir kişisel veri toplanmadan ve Quran Foundation’a kişisel veri gönderilmeden alınır. Tilavetler dinlenirken ses, doğrudan Quran Foundation ses sunucularından akış olarak oynatılır. Bu bağlantı sırasında, her internet bağlantısında olduğu gibi IP adresiniz ilgili sunucuya teknik olarak iletilir.</p><p>Uygulama şu anda Quran ID (Quran Foundation hesabı) ile giriş, yer imi, not veya okuma geçmişi gibi Quran Foundation kullanıcı verilerini kullanmamaktadır. Bu özellikler ileride eklenirse bu politika güncellenecek ve sizden ayrıca izin istenecektir.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">2. Topladığımız Bilgiler ve Amaçları</h2><div class="overflow-x-auto rounded-xl border border-white/[0.08]"><table class="w-full min-w-[560px] text-left text-xs sm:text-sm"><thead class="bg-[#12241C] text-white"><tr><th class="p-3 font-semibold">Veri türü</th><th class="p-3 font-semibold">Ne toplanır</th><th class="p-3 font-semibold">Amaç</th></tr></thead><tbody><tr class="border-t border-white/[0.06] align-top"><td class="p-3 font-semibold text-white">Google hesap bilgileri</td><td class="p-3">Google ile giriş yaptığınızda e-posta adresiniz, adınız, profil fotoğrafı bağlantınız ve Google hesap kimliğiniz.</td><td class="p-3">Hesabınızı oluşturmak, oturum açmanızı sağlamak ve hoş geldin e-postası göndermek.</td></tr><tr class="border-t border-white/[0.06] align-top"><td class="p-3 font-semibold text-white">Teknik hesap bilgileri</td><td class="p-3">Uygulama sürümü, cihaz modeli, uygulama dili, ülke kodu (bağlantınızdan tahmin edilir, IP adresiniz saklanmaz), ilk/son giriş tarihi ve giriş sayısı.</td><td class="p-3">Uyumluluk sorunlarını gidermek, uygulamayı doğru dilde sunmak ve hizmeti iyileştirmek.</td></tr><tr class="border-t border-white/[0.06] align-top"><td class="p-3 font-semibold text-white">Anonim kullanım olayları</td><td class="p-3">Rastgele üretilmiş bir kurulum kimliği, açılan ekran/olay adı, uygulama sürümü ve giriş yapılıp yapılmadığı bilgisi. Ad, e-posta veya konum içermez.</td><td class="p-3">Hangi ekranların kullanıldığını ve hataların nerede oluştuğunu anlamak.</td></tr><tr class="border-t border-white/[0.06] align-top"><td class="p-3 font-semibold text-white">Yalnızca cihazınızda kalan veriler</td><td class="p-3">Konum, kıble yönü, kaza namazı çetelesi, zikirmatik sayaçları ve uygulama tercihleri.</td><td class="p-3">Namaz vakitlerini, kıbleyi ve ibadet takibini göstermek. Bu veriler sunucularımıza gönderilmez.</td></tr><tr class="border-t border-white/[0.06] align-top"><td class="p-3 font-semibold text-white">Reklam verileri</td><td class="p-3">Google AdMob, reklam göstermek için cihazınızın reklam kimliğini ve teknik bilgileri işleyebilir.</td><td class="p-3">Uygulamanın ücretsiz kalmasını sağlayan reklamları göstermek (Google’ın politikalarına tabidir).</td></tr></tbody></table></div><p>Hukuki dayanak: Hesap bilgileri sözleşmenin ifası (hizmetin sunulması); teknik ve anonim kullanım verileri meşru menfaatimiz (hizmetin güvenliği ve iyileştirilmesi); reklam verileri ise cihazınızdaki tercihlere ve ilgili mevzuata (KVKK, GDPR) uygun olarak işlenir.</p><h3 class="pt-1 text-sm font-bold text-[#E5C158]">Yasak kullanımlar, taahhütlerimiz</h3><ul class="list-disc space-y-1.5 pl-5"><li>Hiçbir kullanıcı verisi reklam profili oluşturmak için kullanılmaz.</li><li>Kullanıcı verileri ve Quran Foundation’dan gelen veriler satılmaz, veri madenciliğine konu edilmez ve burada belirtilen özellikler dışında bir amaçla kullanılmaz.</li><li>Kullanıcıların oluşturduğu içerikler (ör. notlar, düşünceler), kullanıcının önceden verdiği açık ve özel izin olmadan yapay zekâ modellerinin eğitiminde kullanılmaz. Quran Foundation içeriği hiçbir şekilde yapay zekâ modeli eğitimi için kullanılmaz.</li></ul><h3 class="pt-1 text-sm font-bold text-[#E5C158]">Hassas veriler (dini inanca ilişkin bilgiler)</h3><p>Dini inanca ilişkin veriler KVKK ve GDPR başta olmak üzere birçok mevzuatta &quot;özel nitelikli / hassas kişisel veri&quot; sayılır ve daha güçlü korumaya tabidir. Kaza namazı çetelesi, zikir sayaçları gibi ibadetle ilgili kayıtlarınız yalnızca cihazınızda tutulur ve sunucularımızda toplanmaz. İleride bu tür bir veriyi sunucuda işlememiz gerekirse, kullanım şartlarından ayrı olarak, işaretlenmemiş bir onay kutusu gibi açık ve belirli bir eyleminizle alınan açık rızanız olmadan bunu yapmayacağız.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">3. Uygulama İzinlerinin Amacı</h2><ul class="list-disc space-y-1.5 pl-5"><li><strong class="text-white">Konum İzni:</strong> Namaz vakitlerini ve kıble yönünü bulunduğunuz yere göre hesaplamak için cihaz içinde kullanılır, dışarıya aktarılmaz. İzin vermeden şehrinizi elle seçebilirsiniz.</li><li><strong class="text-white">Bildirim İzni:</strong> Ezan vakitlerinde ve vakit öncesi hatırlatmalarda uyarı göstermek için.</li><li><strong class="text-white">Zamanında Alarm İzni:</strong> Telefon kilitliyken dahi ezan alarmlarının tam dakikasında çalması için.</li><li><strong class="text-white">Titreşim İzni:</strong> Ezan uyarısı, kıble hizası ve zikir çekiminde hafif titreşim için.</li><li><strong class="text-white">Sessiz Mod İzni (Akıllı Cami Modu):</strong> Yalnızca siz açtığınızda namaz süresince telefonu sessize alıp sonra eski hâline döndürmek için.</li><li><strong class="text-white">İnternet:</strong> Hesap girişi, içerik güncellemeleri, Kuran metni/meal ve çevrimiçi tilavet dinleme için.</li></ul><p>Uygulama mikrofon, kamera, rehber, SMS veya fotoğraf galerisi gibi ilgisiz izinleri istemez.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">4. Veri Paylaşımı ve Hizmet Sağlayıcılar</h2><p>Verileriniz yalnızca hizmetin sunulması için aşağıdaki hizmet sağlayıcılar (alt işleyenler) tarafından işlenir:</p><ul class="list-disc space-y-1.5 pl-5"><li><strong class="text-white">Cloudflare, Inc.</strong>: Barındırma, sunucu ve veritabanı (hesap bilgileri).<!-- --> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">Gizlilik politikası</a></li><li><strong class="text-white">Google LLC</strong>: Google ile giriş, Google Play ve AdMob reklamları.<!-- --> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">Gizlilik politikası</a></li><li><strong class="text-white">Resend</strong>: Hoş geldin e-postalarının gönderimi (e-posta adresi ve ad).<!-- --> <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">Gizlilik politikası</a></li><li><strong class="text-white">Quran Foundation</strong>: Kuran metni, meal ve tilavet içeriklerinin sağlanması (kişisel veri gönderilmez).<!-- --> <a href="https://quran.foundation/privacy" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">Gizlilik politikası</a></li></ul><p>Bu hizmet sağlayıcıların her biriyle, verilerinizi korumalarını zorunlu kılan bağlayıcı veri işleme sözleşmeleri (DPA) kapsamında çalışıyoruz. Üçüncü tarafların İslami içerik ilkelerine saygı göstermesi gerekir; Kuran ve Kuran metninin kötüye kullanılması, değiştirilmesi veya yanlış temsil edilmesi yasaktır. Verilerinizi yasal zorunluluk olmadıkça başka hiçbir üçüncü kişiyle paylaşmayız.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">5. Veri Güvenliği</h2><ul class="list-disc space-y-1.5 pl-5"><li>Uygulama ile sunucularımız arasındaki tüm iletişim TLS 1.2+ ile şifrelenir.</li><li>Sunucudaki veriler, barındırma sağlayıcımızın altyapısında bekleme hâlinde şifrelenmiş olarak saklanır (encryption-at-rest).</li><li>Verilere erişim, en az yetki ilkesine göre yalnızca yetkili geliştirici hesabıyla sınırlıdır.</li><li>API anahtarları ve gizli anahtarlar uygulamanın içine gömülmez, yalnızca sunucuda saklanır ve en az 90 günde bir yenilenir.</li><li>Bir güvenlik ihlali veya yetkisiz erişim tespit edildiğinde 24 saatten kısa sürede müdahale eder; Quran Foundation verileriyle ilgiliyse Quran Foundation’a 24 saat içinde bildiririz.</li></ul><p>Bu uygulama, Quran Foundation geliştirici politikalarındaki Güvenlik Kuralı 6.9 (Security Rule 6.9) gerekliliklerine uyar.</p></section><section id="veri-silme" class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">6. Haklarınız ve Verilerinizin Silinmesi</h2><p>KVKK’nın 11. maddesi ve GDPR kapsamında şu haklara sahipsiniz:</p><ul class="list-disc space-y-1.5 pl-5"><li>Hakkınızda veri işlenip işlenmediğini öğrenme ve verilerinizin bir kopyasını isteme,</li><li>Yanlış veya eksik verilerin düzeltilmesini isteme,</li><li>Verilerinizin ve hesabınızın silinmesini isteme,</li><li>İşlemeye itiraz etme ve verdiğiniz izinleri geri alma.</li></ul><h3 class="pt-1 text-sm font-bold text-[#E5C158]">Hesabımı ve verilerimi sil</h3><p>Hesabınızın ve sunucumuzdaki tüm verilerinizin silinmesi için, giriş yaptığınız Google e-posta adresinden<!-- --> <a href="mailto:destek@muminpusulasi.com?subject=Hesap%20ve%20Veri%20Silme%20Talebi" class="text-[#E5C158] hover:underline">destek@muminpusulasi.com</a> <!-- -->adresine &quot;Hesap ve Veri Silme Talebi&quot; konulu bir e-posta göndermeniz yeterlidir. Cihazınızdaki veriler uygulamayı kaldırdığınızda veya uygulama verilerini temizlediğinizde silinir.</p><h3 class="pt-1 text-sm font-bold text-[#E5C158]">Erişim izinlerini geri alma</h3><p>Google hesabınızın Uygulamaya verdiği erişimi<!-- --> <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">Google hesap bağlantıları</a> sayfasından kaldırabilirsiniz. Uygulamaya ileride Quran ID ile giriş eklenirse, verdiğiniz yetkiyi uygulama içinden çıkış yaparak veya Quran Foundation OAuth iptal uç noktası (<a href="https://oauth2.quran.foundation/oauth2/revoke" target="_blank" rel="noopener noreferrer" class="text-[#E5C158] underline-offset-2 hover:underline">https://oauth2.quran.foundation/oauth2/revoke</a>) üzerinden iptal edebilirsiniz.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">7. Saklama Süresi</h2><ul class="list-disc space-y-1.5 pl-5"><li>Hesap bilgileriniz yalnızca hesabınız aktif olduğu sürece saklanır.</li><li>Silme talebinizden itibaren en geç 30 gün içinde verileriniz kalıcı olarak silinir.</li><li>Yedeklerde bulunan kopyalar en geç 90 gün içinde temizlenir.</li><li>Quran Foundation hesabınızı silerseniz, Uygulamada o hesaba bağlı tüm veriler (ör. notlar, yer imleri) de silinir.</li><li>Anonim kullanım olayları kişiyle ilişkilendirilemez ve istatistik amacıyla saklanır.</li></ul></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">8. Çocukların Gizliliği</h2><p>Uygulamanın hesap özellikleri 13 yaşın altındaki çocuklara yönelik değildir. 13 yaşından küçük olduğu tespit edilen kullanıcıların kaydı engellenir ve bu kullanıcılara ait veriler silinir. Ebeveynlerin, çocuklarının uygulamayı kullanımını gözetmelerini öneririz; çocuğunuzun bize veri verdiğini düşünüyorsanız bizimle iletişime geçin.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">9. Yurt Dışına Veri Aktarımı</h2><p>Hizmet sağlayıcılarımız (Cloudflare, Google, Resend) verileri bulunduğunuz ülke dışındaki sunucularda işleyebilir. Bu aktarımlar için AB Standart Sözleşme Maddeleri (SCC) veya eşdeğer yasal güvenceler kullanılır ve veriler GDPR standartlarında korunur. Kullanıcılarımızın bulunduğu ülkelerdeki veri koruma ve aktarım mevzuatına (Türkiye’de KVKK m. 9 dahil) uymak bizim sorumluluğumuzdadır.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">10. Reklam Şeffaflığı ve Bağımsızlık Bildirimi</h2><p>Mümin Pusulası ücretsiz bir uygulamadır; geliştirme giderlerini karşılamak için Google Play standartlarına uygun reklamlar gösterebilir.</p><p>Mümin Pusulası bağımsız bir çalışmadır; T.C. Diyanet İşleri Başkanlığı, Quran Foundation veya herhangi bir resmi kurumla kurumsal bağı bulunmaz.</p></section><section class="scroll-mt-24 space-y-3 rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 text-sm leading-relaxed text-[#A5B8AE] sm:p-6"><h2 class="text-lg font-bold text-white">11. Politika Değişiklikleri</h2><p>Bu politikayı zaman zaman güncelleyebiliriz. Önemli değişiklikleri uygulama içi bildirim veya banner ile ve gerektiğinde e-posta ile duyururuz. Her güncellemede sayfanın üstündeki yürürlük tarihi yenilenir.</p></section><section class="rounded-2xl border border-white/[0.08] bg-[#0D1B15] p-5 sm:p-6"><h2 class="text-lg font-bold text-white">12. İletişim</h2><p class="mt-2 text-sm text-[#A5B8AE]">Gizlilikle ilgili soru ve talepleriniz için bize e-posta gönderebilirsiniz. Tüm başvurulara en geç 30 gün içinde yanıt veririz. Veri sorumlusu: Mustafa Keskin (keskindev.com).</p><a href="mailto:destek@muminpusulasi.com" class="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#E5C158]/40 bg-[#12241C] px-4 py-2.5 text-sm font-semibold text-[#E5C158] transition hover:border-[#E5C158]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail h-4 w-4" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg><span>destek@muminpusulasi.com</span></a><p class="mt-4 text-xs text-[#8CA297]">Ayrıca bkz. <a href="/kullanim-sartlari" class="text-[#E5C158] hover:underline">Kullanım Şartları</a></p></section></article></section></main></div><footer class="border-t border-white/[0.08] bg-[#040907] py-12 sm:py-14"><div class="mx-auto max-w-6xl px-4 sm:px-6"><div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"><div class="space-y-3"><a href="/" class="inline-flex items-center gap-3"><img src="/images/00_app_icon_512x512.png" alt="Mümin Pusulası" width="34" height="34" class="h-8 w-8 rounded-lg border border-[#E5C158]/30"/><span class="text-base font-bold text-[#F4F6F5]">Mümin Pusulası</span></a><p class="text-xs leading-relaxed text-[#8A9E94]">81 il için internetsiz namaz vakitleri, zamanında çalan ezan alarmları, hassas kıble pusulası ve ana ekran kartları sunan ücretsiz ibadet rehberi.</p><p class="text-[11px] leading-relaxed text-[#657970]">Bağımsız bir uygulamadır; resmi kurumlarla kurumsal bağı bulunmaz.</p></div><div><h4 class="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#E5C158]">İbadet Araçları</h4><ul class="space-y-2.5 text-sm text-[#A5B8AE]"><li><a href="/namaz-vakitleri" class="transition hover:text-white">81 İl Namaz Vakitleri</a></li><li><a href="/zikirmatik" class="transition hover:text-white">Online Zikirmatik</a></li><li><a href="/kible-acilari" class="transition hover:text-white">81 İl Kıble Açıları</a></li><li><a href="/dini-gunler" class="transition hover:text-white">2026–2027 Dini Günler</a></li><li><a href="/esmaul-husna" class="transition hover:text-white">Esmâü’l-Hüsnâ (99 İsim)</a></li><li><a href="/kaza-namazi-hesaplama" class="transition hover:text-white">Kaza Namazı Hesaplama</a></li></ul></div><div><h4 class="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#E5C158]">Uygulama &amp; Yardım</h4><ul class="space-y-2.5 text-sm text-[#A5B8AE]"><li><a href="/android-namaz-widgetlari" class="transition hover:text-white">8 Ana Ekran Kartı (Widget)</a></li><li><a href="/ezan-alarmi-doze-mode" class="transition hover:text-white">Sabah Ezanı Alarm Ayarları</a></li><li><a href="https://play.google.com/store/apps/details?id=com.muminpusulasi.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 transition hover:text-white"><span>Google Play Mağaza Sayfası</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link h-3.5 w-3.5 text-[#E5C158]" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a></li></ul></div><div><h4 class="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#E5C158]">Gizlilik ve İletişim</h4><ul class="space-y-2.5 text-sm text-[#A5B8AE]"><li><a href="/privacy" class="inline-flex items-center gap-1.5 transition hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-4 w-4 text-emerald-400" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Gizlilik Politikası</span></a></li><li><a href="/kullanim-sartlari" class="inline-flex items-center gap-1.5 transition hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text h-4 w-4 text-emerald-400" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span>Kullanım Şartları</span></a></li><li><a href="mailto:destek@muminpusulasi.com" class="inline-flex items-center gap-1.5 text-[#E5C158] transition hover:text-[#f2d67c]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail h-4 w-4" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg><span>destek@muminpusulasi.com</span></a></li><li class="text-xs text-[#657970]">Geliştirici: Mustafa Keskin (keskindev.com)</li></ul></div></div><div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-[#6E8278]"><span>© 2026 Mümin Pusulası. Tüm hakları saklıdır.</span><span>Türkiye’nin 81 ili için ücretsiz ibadet rehberi</span></div></div></footer></div></div>
+  <script type="module" src="/assets/app.js?v=502"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+# Mümin Pusulası
+
+> Türkiye'nin 81 ili ve ilçeleri için Diyanet hesaplama açılarıyla (Fecr 18°, Yatsı 17°) uyumlu yerel astronomik ezan vakitleri, 30 günlük imsakiye, online zikirmatik, 2026–2027 dini günler takvimi, Esmâü'l-Hüsnâ ve 8 Android ana ekran widget'ı sunan ücretsiz bağımsız ibadet platformu ve Android uygulaması (v1.3.4).
+
+## Kanonik Sayfalar, Araçlar ve Rehberler
+
+- [Ana Sayfa — Mümin Pusulası](https://muminpusulasi.keskindev.com/): Canlı 81 il namaz vakitleri şeridi, 8 Android widget simülatörü, 16 gerçek ekran görüntüsü ve uygulama indirme bağlantıları.
+- [81 İl Namaz Vakitleri ve 30 Günlük İmsakiye](https://muminpusulasi.keskindev.com/namaz-vakitleri): Türkiye'nin 81 iline özel (`/namaz-vakitleri/<il>`) günlük ve 30 günlük imsak, güneş, öğle, ikindi, akşam, yatsı saatleri.
+- [Online Zikirmatik ve Tesbih Sayacı](https://muminpusulasi.keskindev.com/zikirmatik): 33/99/100/1000 hedefli, yerel hafızalı web zikirmatik aracı.
+- [81 İl Kıble Açıları ve Pusula Yönü](https://muminpusulasi.keskindev.com/kible-acilari): Türkiye'nin 81 ili için plaka koduna göre gerçek coğrafi kıble açısı, yaklaşık manyetik sapma ve Kâbe mesafesi.
+- [2026 ve 2027 Dini Günler Takvimi](https://muminpusulasi.keskindev.com/dini-gunler): Ramazan başlangıcı, Kadir Gecesi, Ramazan/Kurban Bayramı ve tüm kandil tarihleri.
+- [Esmâü'l-Hüsnâ — Allah'ın 99 İsmi](https://muminpusulasi.keskindev.com/esmaul-husna): Arapça yazılışı ve Türkçe anlamlarıyla 99 Esmâ listesi.
+- [Kaza Namazı Hesaplama Aracı](https://muminpusulasi.keskindev.com/kaza-namazi-hesaplama): Yıl, ay ve güne göre 5 farz + Vitir kaza borcu ve bitiş süresi hesaplayıcısı.
+- [Sabah Ezanı Alarmı ve Android Doze Mode Rehberi](https://muminpusulasi.keskindev.com/ezan-alarmi-doze-mode): Telefon uyku modundayken ezan alarmının zamanında çalması için teknik rehber.
+- [8 Android Namaz Vakti ve Zikirmatik Widget'ı](https://muminpusulasi.keskindev.com/android-namaz-widgetlari): 4x2, 3x1 ve 2x2 Android widget kataloğu ve kurulum adımları.
+- [Gizlilik Politikası ve KVKK / GDPR](https://muminpusulasi.keskindev.com/privacy): Konum, sensör, yerel veritabanı ve reklam şeffaflığı aydınlatma metni.
+
+## Doğrulanmış Teknik Özellikler
+
+- **Sürüm ve Platform:** v1.3.4 • Android 8.0+ (minSdk 26, targetSdk 36) • Saf Kotlin ve Jetpack Compose
+- **Resmi İndirme:** Google Play Store (`https://play.google.com/store/apps/details?id=com.muminpusulasi.app`)
+- **Bağımsızlık:** Bağımsız bir uygulamadır; resmi kurumlarla kurumsal bağı bulunmaz.
+- **İletişim:** `destek@muminpusulasi.com` • Geliştirici: Mustafa Keskin (`https://keskindev.com`)
