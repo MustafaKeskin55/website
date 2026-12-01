@@ -10,6 +10,28 @@ import { handleQuranProxy } from './quran.js';
 
 let memoryConfig = null;
 
+const DEFAULT_WALLPAPERS = [
+  { id: "wp_kabe_gece", fileName: "wp_kabe_gece.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_kabe_gece.jpg", label: "Kâbe – Gece", emoji: "🕋", isCustom: true },
+  { id: "wp_mescid_nebevi", fileName: "wp_mescid_nebevi.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_mescid_nebevi.jpg", label: "Mescid-i Nebevî", emoji: "🕌", isCustom: true },
+  { id: "wp_fener_dolunay", fileName: "wp_fener_dolunay.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_fener_dolunay.jpg", label: "Fener & Dolunay", emoji: "🌕", isCustom: true },
+  { id: "wp_istanbul_camii_gunbatimi", fileName: "wp_istanbul_camii_gunbatimi.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_istanbul_camii_gunbatimi.jpg", label: "İstanbul Camii", emoji: "🌉", isCustom: true },
+  { id: "wp_beyaz_cami_hilal", fileName: "wp_beyaz_cami_hilal.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_beyaz_cami_hilal.jpg", label: "Beyaz Cami & Hilal", emoji: "🌙", isCustom: true },
+  { id: "wp_cami_yansima", fileName: "wp_cami_yansima.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_cami_yansima.jpg", label: "Cami – Yansıma", emoji: "💧", isCustom: true },
+  { id: "wp_cami_kubbe_ic", fileName: "wp_cami_kubbe_ic.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_cami_kubbe_ic.jpg", label: "Cami Kubbesi – İç", emoji: "✨", isCustom: true },
+  { id: "wp_dag_cami_gol", fileName: "wp_dag_cami_gol.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_dag_cami_gol.jpg", label: "Dağ – Cami – Göl", emoji: "🏔️", isCustom: true },
+  { id: "wp_bahce_cami", fileName: "wp_bahce_cami.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_bahce_cami.jpg", label: "Bahçe & Cami", emoji: "🌸", isCustom: true },
+  { id: "wp_col_hilal_gece", fileName: "wp_col_hilal_gece.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_col_hilal_gece.jpg", label: "Çöl – Hilal – Gece", emoji: "⭐", isCustom: true },
+  { id: "wp_col_hilal_yildiz", fileName: "wp_col_hilal_yildiz.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_col_hilal_yildiz.jpg", label: "Çöl – Hilal – Yıldız", emoji: "🌟", isCustom: true },
+  { id: "wp_kuran_rahle", fileName: "wp_kuran_rahle.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_kuran_rahle.jpg", label: "Kur'an – Rahle", emoji: "📖", isCustom: true },
+  { id: "wp_tesbih_mermer", fileName: "wp_tesbih_mermer.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_tesbih_mermer.jpg", label: "Tesbih – Mermer", emoji: "📿", isCustom: true },
+  { id: "wp_seccade_sabah", fileName: "wp_seccade_sabah.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_seccade_sabah.jpg", label: "Seccade – Sabah", emoji: "🙏", isCustom: true },
+  { id: "wp_namaz_daglarda", fileName: "wp_namaz_daglarda.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_namaz_daglarda.jpg", label: "Namaz – Dağlarda", emoji: "⛰️", isCustom: true },
+  { id: "wp_dua_eller", fileName: "wp_dua_eller.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_dua_eller.jpg", label: "Dua Eden Eller", emoji: "🤲", isCustom: true },
+  { id: "wp_hilal_yesil", fileName: "wp_hilal_yesil.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_hilal_yesil.jpg", label: "Hilal – Yeşil", emoji: "🌙", isCustom: true },
+  { id: "wp_allah_hat", fileName: "wp_allah_hat.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_allah_hat.jpg", label: "Allah – Hat Sanatı", emoji: "☪️", isCustom: true },
+  { id: "wp_alev_soyut", fileName: "wp_alev_soyut.jpg", imageUrl: "https://muminpusulasi.keskindev.com/wallpapar/wp_alev_soyut.jpg", label: "Altın Alev – Soyut", emoji: "🔥", isCustom: true }
+];
+
 const DEFAULT_CONFIG = {
   adsEnabled: true,
   bannerAdUnitId: "ca-app-pub-1095649040834648/6353100367",
@@ -18,7 +40,7 @@ const DEFAULT_CONFIG = {
   quranApiUrl: "https://api.quran.com/api/v4/",
   audioCdnUrl: "https://download.quranicaudio.com/quran/",
   deletedWallpaperIds: [],
-  customWallpapers: [],
+  customWallpapers: DEFAULT_WALLPAPERS,
   fridayMessages: [],
   activeFridayMessage: ""
 };
@@ -218,6 +240,9 @@ export default {
           const d1Config = await loadFromD1();
           if (d1Config) {
             config = { ...config, ...d1Config };
+            if (!Array.isArray(config.customWallpapers) || config.customWallpapers.length === 0) {
+              config.customWallpapers = DEFAULT_WALLPAPERS;
+            }
             memoryConfig = config;
           } else if (env && env.CONFIG) {
             try {
