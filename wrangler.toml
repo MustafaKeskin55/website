@@ -9,3 +9,6 @@ directory = "."
 binding = "DB"
 database_name = "muminpusulasi"
 database_id = "d8769154-dfcd-4db7-ad19-98b7f54160b1"
+
+[vars]
+QF_ENV = "prelive"

@@ -6,6 +6,7 @@ import { handleAnalyticsEvent, handleAdminFunnel } from './analytics.js';
 import { getCityBySlug } from './prayer-engine.js';
 import { renderNamazVakitleriHub, renderCityPrayerPage, renderDynamicSitemapXml } from './seo-pages.js';
 import { handlePlayStats } from './play-store.js';
+import { handleQuranProxy } from './quran.js';
 
 let memoryConfig = null;
 
@@ -144,6 +145,10 @@ export default {
 
     if (url.pathname === '/api/play-stats') {
       return handlePlayStats(request, ctx, headers);
+    }
+
+    if (url.pathname.startsWith('/api/quran/')) {
+      return handleQuranProxy(request, url, env, ctx, headers);
     }
 
     // ── API: /api/cuma-mesajlari (Canlı Cloudflare D1 veritabanından çek) ───────
