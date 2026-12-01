@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Compass, ShieldCheck, AlertCircle } from 'lucide-react';
+import { ShieldCheck, AlertCircle } from 'lucide-react';
 import { AdminUser } from '../types';
 
 interface LoginScreenProps {
@@ -114,7 +114,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin, initialError 
     <div className="login-wrapper">
       <div className="login-card">
         <div className="login-logo">
-          <Compass size={44} color="#D4AF37" />
+          <img
+            src="/images/00_app_icon_512x512.png"
+            alt="Mümin Pusulası"
+            style={{ width: 52, height: 52, borderRadius: 14, objectFit: 'cover' }}
+          />
         </div>
         <h1>Mümin Pusulası</h1>
         <p>Yönetim paneline erişmek için yetkili Google hesabınızla giriş yapın.</p>

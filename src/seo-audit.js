@@ -4,18 +4,39 @@
  * reflect real-time changes.
  */
 
+import { renderCityPrayerPage } from './seo-pages.js';
+
 const SITE_ORIGIN = 'https://muminpusulasi.keskindev.com';
 
-async function timedFetch(path) {
-  const url = `${SITE_ORIGIN}${path}`;
+async function internalFetch(path, env) {
   const t0 = Date.now();
   try {
-    const res = await fetch(url, {
+    if (path === '/namaz-vakitleri/istanbul') {
+      const html = renderCityPrayerPage('istanbul');
+      if (html) {
+        return { ok: true, status: 200, ms: Date.now() - t0, text: html };
+      }
+    }
+
+    if (env && env.ASSETS) {
+      const assetPath = path === '/' ? '/index.html' : path;
+      const res = await env.ASSETS.fetch(new Request(`${SITE_ORIGIN}${assetPath}`, { method: 'GET' }));
+      if (res.ok) {
+        const text = await res.text();
+        return { ok: true, status: res.status, ms: Date.now() - t0, text };
+      }
+      // Try with .html for clean routes like /privacy, /kullanim-sartlari
+      if (!assetPath.includes('.')) {
+        const htmlRes = await env.ASSETS.fetch(new Request(`${SITE_ORIGIN}${assetPath}.html`, { method: 'GET' }));
+        const text = await htmlRes.text();
+        return { ok: htmlRes.ok, status: htmlRes.status, ms: Date.now() - t0, text };
+      }
+      return { ok: false, status: res.status, ms: Date.now() - t0, text: '' };
+    }
+
+    const res = await fetch(`${SITE_ORIGIN}${path}`, {
       method: 'GET',
-      headers: {
-        'Cache-Control': 'no-cache',
-        'User-Agent': 'MuminPusulasi-SEO-Audit/1.0',
-      },
+      headers: { 'Cache-Control': 'no-cache', 'User-Agent': 'MuminPusulasi-SEO-Audit/1.0' },
     });
     const text = await res.text();
     return { ok: res.ok, status: res.status, ms: Date.now() - t0, text };
@@ -33,14 +54,14 @@ export async function handleAdminSeoGeo(request, env, headers, isRequestAuthoriz
   }
 
   const [home, robots, sitemap, llms, llmsFull, istanbul, privacy, terms] = await Promise.all([
-    timedFetch('/'),
-    timedFetch('/robots.txt'),
-    timedFetch('/sitemap.xml'),
-    timedFetch('/llms.txt'),
-    timedFetch('/llms-full.txt'),
-    timedFetch('/namaz-vakitleri/istanbul'),
-    timedFetch('/privacy'),
-    timedFetch('/kullanim-sartlari'),
+    internalFetch('/', env),
+    internalFetch('/robots.txt', env),
+    internalFetch('/sitemap.xml', env),
+    internalFetch('/llms.txt', env),
+    internalFetch('/llms-full.txt', env),
+    internalFetch('/namaz-vakitleri/istanbul', env),
+    internalFetch('/privacy', env),
+    internalFetch('/kullanim-sartlari', env),
   ]);
 
   const html = home.text || '';

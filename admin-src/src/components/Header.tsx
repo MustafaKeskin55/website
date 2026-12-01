@@ -1,5 +1,5 @@
 import React from 'react';
-import { PieChart, Image, Network, Megaphone, CheckCircle2, AlertCircle, Compass, LogOut } from 'lucide-react';
+import { PieChart, Image, Network, Megaphone, CheckCircle2, AlertCircle, LogOut } from 'lucide-react';
 import { TabKey, AdminUser } from '../types';
 
 interface HeaderProps {
@@ -45,7 +45,11 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, isOnline, endpointUrl
       {user && (
         <div className="mobile-topbar">
           <div className="mobile-brand">
-            <Compass size={22} color="#D4AF37" />
+            <img
+            src="/images/00_app_icon_512x512.png"
+            alt="Mümin Pusulası"
+            style={{ width: 26, height: 26, borderRadius: 7, objectFit: 'cover' }}
+          />
             <span>Mümin Pusulası</span>
           </div>
           <div className="mobile-user">

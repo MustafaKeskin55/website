@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, PieChart, Image, Network, Megaphone, LogOut, CheckCircle, Users } from 'lucide-react';
+import { PieChart, Image, Network, Megaphone, LogOut, CheckCircle, Users } from 'lucide-react';
 import { TabKey, AdminUser } from '../types';
 
 interface SidebarProps {
@@ -13,7 +13,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange, user, 
   return (
     <aside className="sidebar">
       <div className="brand">
-        <Compass size={28} color="#D4AF37" />
+        <img
+          src="/images/00_app_icon_512x512.png"
+          alt="Mümin Pusulası"
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: 9,
+            objectFit: 'cover',
+            border: '1px solid rgba(212, 175, 55, 0.35)',
+          }}
+        />
         <span>Mümin Pusulası</span>
       </div>
 
