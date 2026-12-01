@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { AppConfig, TabKey, Wallpaper } from '../types';
 import { TimeSeriesChart, ChartPoint } from './AnalyticsCharts';
+import { runLiveSeoGeoAudit, SeoGeoReport } from '../seoGeoAudit';
 
 interface OverviewTabProps {
   config: AppConfig;
@@ -48,7 +49,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   );
   const [userSummary, setUserSummary] = useState<any>(null);
   const [chartPeriod, setChartPeriod] = useState<ChartPeriod>('daily');
-  const [seoGeo, setSeoGeo] = useState<any>(null);
+  const [seoGeo, setSeoGeo] = useState<SeoGeoReport | null>(null);
   const [isAuditingSeo, setIsAuditingSeo] = useState<boolean>(false);
 
   const [services, setServices] = useState<ServiceCheck[]>([
@@ -70,13 +71,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   };
 
   const runSeoGeoAudit = async () => {
-    if (!token) return;
     setIsAuditingSeo(true);
     try {
-      const r = await fetch(`${baseUrl}/api/admin/seo-geo`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (r.ok) setSeoGeo(await r.json());
+      const report = await runLiveSeoGeoAudit();
+      setSeoGeo(report);
     } catch (_) {}
     setIsAuditingSeo(false);
   };
