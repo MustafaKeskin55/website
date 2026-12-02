@@ -38,7 +38,7 @@ const DEFAULT_CONFIG = {
   bannerAdUnitId: "ca-app-pub-1095649040834648/6353100367",
   ramazanMode: false,
   prayerApiUrl: "https://api.aladhan.com/",
-  quranApiUrl: "https://api.quran.com/api/v4/",
+  quranApiUrl: "https://muminpusulasi.keskindev.com/api/quran/",
   audioCdnUrl: "https://download.quranicaudio.com/quran/",
   deletedWallpaperIds: [],
   customWallpapers: DEFAULT_WALLPAPERS,
@@ -247,6 +247,9 @@ export default {
             config = { ...config, ...d1Config };
             if (!Array.isArray(config.customWallpapers) || config.customWallpapers.length === 0) {
               config.customWallpapers = DEFAULT_WALLPAPERS;
+            }
+            if (!config.quranApiUrl || config.quranApiUrl.includes('api.quran.com')) {
+              config.quranApiUrl = DEFAULT_CONFIG.quranApiUrl;
             }
             memoryConfig = config;
           } else if (env && env.CONFIG) {
